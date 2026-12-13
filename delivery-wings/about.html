@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>배달 날개 2.0 게임 소개 · 게임 방법 · 자주 묻는 질문</title>
+<meta name="description" content="배달 날개 2.0은 치킨을 배달하는 아기 천사새의 코믹 아케이드 웹 미니게임입니다. 게임 방법, 난이도, 점수 기록 방식, 한국어·English 전환, 광고와 개인정보 안내를 정리했습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://gjdbwls8466-beep.github.io/delivery-wings/about.html">
+<meta name="theme-color" content="#2b1d3d">
+<meta name="google-adsense-account" content="ca-pub-5643960848160168">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="배달 날개 2.0">
+<meta property="og:title" content="배달 날개 2.0 게임 소개 · 게임 방법">
+<meta property="og:description" content="탭 한 번으로 날갯짓. 치킨·콜라로 날개 게이지를 채우고 옥상 점선에 맞춰 착지하는 코믹 아케이드의 소개와 공략.">
+<meta property="og:url" content="https://gjdbwls8466-beep.github.io/delivery-wings/about.html">
+<meta property="og:image" content="https://gjdbwls8466-beep.github.io/delivery-wings/poster.webp">
+<meta name="twitter:card" content="summary">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5643960848160168" crossorigin="anonymous"></script>
+<style>
+  :root{
+    --night:#070c16; --night-2:#101a33; --warm:#ffc45e; --warm-deep:#f0a324; --gold:#f8ce54;
+    --cream:#fdf3e2; --cream-dim:rgba(253,243,226,.75); --cream-faint:rgba(253,243,226,.5);
+    --line:rgba(253,243,226,.12);
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+    --display:'Jua', 'Pretendard', -apple-system, system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--cream); font-family:var(--sans); line-height:1.8;
+    background:radial-gradient(120% 60% at 50% -8%, #221a3d 0%, #0d1224 46%, var(--night) 100%), var(--night);
+    background-attachment:fixed; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 20px}
+  .site-head{padding:22px 0 0}
+  .head-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+  .brand{display:flex;flex-direction:column;gap:2px}
+  .brand-kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--warm);font-weight:800}
+  .brand-name{font-family:var(--display);font-size:20px;color:#fff8ea}
+  .head-note{margin-left:auto;font-size:12px;color:var(--cream-faint)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+  .chips a{font-size:12.5px;font-weight:700;color:var(--cream-dim);padding:7px 13px;border-radius:999px;
+    background:rgba(253,243,226,.05);border:1px solid var(--line)}
+  .chips a:hover{color:#1d1300;background:linear-gradient(180deg,var(--gold),var(--warm-deep));border-color:transparent}
+  main{padding:34px 0 10px}
+  h1{font-family:var(--display);font-weight:400;font-size:clamp(26px,4.4vw,38px);line-height:1.32;margin:14px 0 0;color:#fff8ea}
+  h1 em{font-style:normal;color:var(--gold)}
+  .lead{margin:16px 0 0;font-size:15.5px;color:var(--cream-dim)}
+  h2{font-family:var(--display);font-weight:400;font-size:clamp(20px,2.6vw,25px);margin:40px 0 0;color:#fff8ea}
+  h2 .n{font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--warm);display:block;margin-bottom:4px}
+  p{margin:12px 0 0;font-size:14.6px;color:var(--cream-dim)}
+  ul{margin:12px 0 0;padding-left:20px}
+  li{font-size:14.6px;color:var(--cream-dim);margin:6px 0}
+  li::marker{color:var(--warm)}
+  strong{color:#fff8ea;font-weight:800}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;
+    font-family:var(--display);font-size:15px;background:linear-gradient(180deg,var(--gold),var(--warm-deep));
+    color:#2a1a00;box-shadow:0 10px 24px -14px rgba(240,163,36,.9)}
+  .btn.ghost{background:rgba(253,243,226,.06);color:var(--cream);border:1px solid var(--line);box-shadow:none}
+  .card{margin-top:26px;padding:20px 22px;border-radius:18px;
+    background:linear-gradient(180deg,rgba(27,39,72,.7),rgba(16,26,51,.55));border:1px solid var(--line)}
+  .card h3{font-family:var(--display);font-weight:400;font-size:18px;margin:0;color:#fff8ea}
+  .card p{margin-top:8px}
+  .qa{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .qa:first-of-type{border-top:0;padding-top:0}
+  .qa .q{font-family:var(--sans);font-weight:800;font-size:14.8px;color:#fff8ea;margin:0}
+  .qa .a{margin:6px 0 0;font-size:14.4px;color:var(--cream-dim)}
+  .en{margin-top:14px;font-size:13.4px;line-height:1.85;color:var(--cream-faint)}
+  .site-foot{margin-top:48px;padding:26px 0 40px;border-top:1px solid var(--line)}
+  .foot-nav{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12.5px;color:var(--cream-dim)}
+  .foot-nav a:hover{color:var(--gold)}
+  .foot-nav .sep{color:var(--cream-faint);opacity:.6}
+  .copy{margin:14px 0 0;font-size:11.5px;color:var(--cream-faint)}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="head-in">
+      <a class="brand" href="/">
+        <span class="brand-kicker">Delivery Wings 2.0</span>
+        <span class="brand-name">배달 날개 2.0</span>
+      </a>
+      <span class="head-note">설치·로그인 없이 무료</span>
+    </div>
+    <nav class="chips" aria-label="바로가기">
+      <a href="./">🪶 게임 플레이</a>
+      <a href="/">홈</a>
+      <a href="/rainy-night-puppy/">1화 우산 산책</a>
+      <a href="/rainy-night-puppy/jump.html">2화 톡톡 점프</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>날개를 얻었는데,<br><em>배달만 하면 안 되는</em> 게임</h1>
+    <p class="lead">
+      「배달 날개 2.0」은 치킨을 배달하는 아기 천사새가 주인공인 코믹 아케이드 웹 미니게임입니다.
+      화면을 톡톡 눌러 날갯짓을 하며 옥상과 옥상 사이를 건너, 주문을 따끈한 채로 목적지에 내려놓아야 합니다.
+      웃기지만 조금은 뭉클한 이 설정은 “날개는 배달 중에만 쓸 수 있다”는 규칙 하나에서 시작합니다.
+    </p>
+    <div class="cta-row">
+      <a class="btn" href="./">바로 플레이하기 🍗</a>
+      <a class="btn ghost" href="/">다른 게임 보기</a>
+    </div>
+
+    <h2><span class="n">How to play</span>게임 방법</h2>
+    <ul>
+      <li><strong>탭 = 날갯짓.</strong> 화면을 한 번 누를 때마다 날개를 한 번 칩니다. 연타하면 더 높이, 천천히 누르면 완만하게 납니다.</li>
+      <li><strong>날개 게이지를 지키세요.</strong> 날갯짓에는 힘이 듭니다. 길 위에서 주워지는 <strong>치킨과 콜라</strong>가 게이지를 다시 채워 줍니다. 게이지가 0이 되면 그대로 곤두박질칩니다.</li>
+      <li><strong>옥상 점선에 맞춰 착지.</strong> 목적지 옥상에는 착지 지점이 점선으로 표시됩니다. 선 안쪽에 내려앉으면 배달 성공, 빗나가면 주문이 엉망이 됩니다.</li>
+      <li><strong>난이도는 세 단계.</strong> 쉬움·보통·어려움 중에서 고를 수 있고, 시작 전에 언제든 바꿀 수 있습니다. 어려움은 게이지가 빨리 닳고 바람도 거셉니다.</li>
+      <li><strong>동네는 자동으로 정해집니다.</strong> 플레이하는 기기의 위치를 바탕으로 출발 동네와 배경이 잡히고, 시작 화면의 동네 배지를 눌러 직접 바꿀 수도 있습니다.</li>
+    </ul>
+
+    <h2><span class="n">Records</span>점수와 기록</h2>
+    <p>
+      점수는 배달 거리, 연속 착지, 남은 날개 게이지로 계산됩니다. 최고 점수와 최근 기록은
+      <strong>지금 쓰는 브라우저에만</strong> 저장되며 서버로 보내지 않습니다. 브라우저 기록을 지우면 기록도 함께 사라집니다.
+    </p>
+
+    <h2><span class="n">Language</span>한국어 · English</h2>
+    <p>
+      게임 화면 오른쪽 위의 <strong>EN / 한</strong> 버튼을 누르면 제목·안내·버튼 문구가 영어로 바뀝니다.
+      게임 방법 안내와 결과 화면까지 함께 바뀌기 때문에, 영어가 더 편한 분도 같은 게임을 그대로 즐길 수 있습니다.
+    </p>
+    <p class="en">Delivery Wings 2.0 is a short comic arcade game about a little wing-flapping courier delivering fried chicken across rooftops. Tap to flap, refill your wing gauge with chicken and cola, and land on the dotted marker. It runs in the browser — no install, no sign-up — and you can switch between Korean and English inside the game.</p>
+
+    <div class="card">
+      <h3>자주 묻는 질문</h3>
+
+      <div class="qa">
+        <p class="q">설치나 회원가입이 필요한가요?</p>
+        <p class="a">아니요. 링크를 열면 바로 시작합니다. 결제나 로그인도 없습니다.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">휴대폰에서도 되나요?</p>
+        <p class="a">됩니다. PC와 스마트폰 브라우저 모두 같은 게임을 즐길 수 있습니다. 세로 화면에 맞춰져 있어 한 손으로 플레이하기 좋습니다.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">소리는 어떻게 끄나요?</p>
+        <p class="a">게임 화면 오른쪽 위의 ♪ 버튼으로 음악과 효과음을 끌 수 있습니다. 설정은 브라우저에 기억됩니다.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">광고와 개인정보는 어떻게 처리되나요?</p>
+        <p class="a">이 사이트는 구글 애드센스를 통해 광고를 표시하며, 광고 제공 과정에서 쿠키가 사용될 수 있습니다. 게임 자체는 이름·전화번호 같은 개인정보를 받지 않습니다. 자세한 내용은 <a href="/rainy-night-puppy/privacy.html" style="color:var(--gold);font-weight:700">개인정보처리방침</a>을 참고해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn" href="./">지금 배달 나가기 🍗</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <nav class="foot-nav" aria-label="페이지 이동">
+      <a href="./">배달 날개 게임</a><span class="sep">·</span>
+      <a href="./about.html">게임 소개</a><span class="sep">·</span>
+      <a href="/">홈</a><span class="sep">·</span>
+      <a href="/rainy-night-puppy/">1화 우산 산책</a><span class="sep">·</span>
+      <a href="/rainy-night-puppy/jump.html">2화 톡톡 점프</a><span class="sep">·</span>
+      <a href="/rainy-night-puppy/about.html">사이트 소개</a><span class="sep">·</span>
+      <a href="/rainy-night-puppy/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="copy">© 2026 배달 날개 · All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
