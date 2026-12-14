@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080c15">
+<title>한글 탐정 (Hangul Detective) — 10초 한글 단어 퀴즈 웹게임</title>
+<meta name="description" content="한글 탐정은 10초 안에 한글 단어의 뜻이 진실인지 거짓인지 판정하는 무료 웹 단어 퀴즈 게임입니다. 30개의 한글 단어 문제를 O/X로 넘기며 점수와 탐정 등급을 쌓아 보세요. 설치·회원가입·로그인 없이 PC와 스마트폰에서 한국어와 English로 즐길 수 있습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://gjdbwls8466-beep.github.io/hangul-detective/">
+<meta name="google-adsense-account" content="ca-pub-5643960848160168">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한글 탐정">
+<meta property="og:title" content="한글 탐정 — 10초 한글 단어 퀴즈">
+<meta property="og:description" content="한글 다 안다고? 10초 안에 진실인지 거짓인지 판정하라. 30개 한글 단어 O/X 퀴즈, 설치·로그인 없이 무료.">
+<meta property="og:url" content="https://gjdbwls8466-beep.github.io/hangul-detective/">
+<meta property="og:image" content="https://gjdbwls8466-beep.github.io/hangul-detective/poster.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<!-- 애드센스는 첫 화면이 뜬 뒤에 불러옵니다. 인앱 브라우저에서 원격 스크립트를 기다리며 화면이 멈추는 것을 막습니다. -->
+<script>
+(function(){
+  var started = false;
+  function loadAds(){
+    if(started) return; started = true;
+    try{
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5643960848160168';
+      s.onerror = function(){};
+      document.head.appendChild(s);
+    }catch(e){}
+  }
+  if(document.readyState === 'complete') setTimeout(loadAds, 800);
+  else window.addEventListener('load', function(){ setTimeout(loadAds, 800); });
+  setTimeout(loadAds, 6000);
+})();
+</script>
+<style>
+  :root{
+    --ink:#070b13;
+    --ink2:#0d1626;
+    --panel:#111c30;
+    --panel2:#16243d;
+    --line:rgba(150,180,230,.16);
+    --cream:#f6eeda;
+    --paper:#f2e8cf;
+    --amber:#f7b73c;
+    --gold:#ffd77a;
+    --red:#ef4d3d;
+    --red-deep:#a1251b;
+    --green:#2fd39b;
+    --text:#eaf1ff;
+    --muted:#8ea2c2;
+    --shadow:0 18px 40px rgba(0,0,0,.45);
+    --ui:"Jua","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+    --display:"Black Han Sans","Jua","Noto Sans CJK KR",system-ui,sans-serif;
+    --mono:"Barlow Condensed","JetBrains Mono",ui-monospace,"Courier New",monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--ink);color:var(--text);font-family:var(--ui);overscroll-behavior:none}
+  body{min-height:100vh;min-height:100dvh;display:flex;justify-content:center;overflow-x:hidden}
+  #app{
+    position:relative;width:100%;max-width:430px;min-height:100vh;min-height:100dvh;
+    overflow:hidden;display:flex;flex-direction:column;
+    background:
+      radial-gradient(120% 55% at 50% -10%,rgba(110,150,225,.20),transparent 62%),
+      radial-gradient(80% 40% at 50% 104%,rgba(240,120,40,.10),transparent 70%),
+      linear-gradient(180deg,#0a1120 0%,#070b13 55%,#05080f 100%);
+  }
+  /* room texture */
+  #app::before{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+    background:
+      repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,transparent 1px 6px),
+      repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 4px);
+    mix-blend-mode:screen;opacity:.5;
+  }
+  #app.alarm::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:60;
+    background:radial-gradient(90% 60% at 50% 30%,rgba(239,77,61,.42),rgba(239,77,61,0) 70%);
+    animation:alarmPulse .5s ease-out 2;
+  }
+  @keyframes alarmPulse{0%{opacity:0}35%{opacity:1}100%{opacity:0}}
+
+  .screen{display:none;flex-direction:column;position:relative;z-index:2;flex:1;min-height:0}
+  .screen.on{display:flex}
+
+  /* ============ TITLE ============ */
+  #screen-title{padding:calc(52px + env(safe-area-inset-top)) 20px calc(34px + env(safe-area-inset-bottom));gap:0;text-align:center;justify-content:center}
+  .kicker{
+    position:absolute;top:calc(16px + env(safe-area-inset-top));left:0;right:0;
+    font-family:var(--mono);letter-spacing:.22em;text-transform:uppercase;font-size:11px;
+    color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px;margin:0
+  }
+  .kicker i{width:5px;height:5px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);animation:rec 1.4s infinite}
+  @keyframes rec{0%,100%{opacity:1}50%{opacity:.15}}
+
+  .brand{padding-top:0}
+  .logo{
+    font-family:var(--display);font-weight:400;font-size:clamp(52px,17vw,74px);line-height:.82;
+    margin:0;color:var(--cream);letter-spacing:-.02em;
+    text-shadow:0 2px 0 #4a3a17,0 10px 26px rgba(0,0,0,.65),0 0 42px rgba(247,183,60,.22);
+  }
+  .logo span{color:var(--amber)}
+  .logo-en{
+    font-family:var(--mono);font-size:12px;letter-spacing:.42em;color:var(--amber);
+    margin:12px 0 0;text-indent:.42em
+  }
+  .cast{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin:10px 0 0;height:clamp(140px,21vh,196px)}
+  .cast .who{width:auto;height:100%;aspect-ratio:130/150;display:block}
+  .cast .who svg{width:100%;height:100%;overflow:visible}
+  .tagline{margin:2px 0 0;font-size:14.5px;color:#cfdcf3;line-height:1.45}
+  .tagline b{color:var(--gold)}
+  .tagline-en{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--muted);margin:5px 0 0;text-transform:uppercase}
+
+  .btn-start{
+    margin:16px auto 0;display:flex;flex-direction:column;align-items:center;gap:1px;
+    width:100%;max-width:330px;padding:15px 18px 13px;border:0;border-radius:16px;cursor:pointer;
+    background:linear-gradient(180deg,#ffc75a,#f2941f);color:#2a1a02;
+    box-shadow:0 8px 0 #94550a,0 14px 26px rgba(242,148,31,.35);
+    font-family:var(--ui);font-size:22px;letter-spacing:.01em;transition:transform .08s,box-shadow .08s
+  }
+  .btn-start small{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;opacity:.72;font-weight:700}
+  .btn-start:active{transform:translateY(5px);box-shadow:0 3px 0 #94550a,0 6px 14px rgba(242,148,31,.3)}
+
+  .meta-row{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 0;flex-wrap:wrap}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12px;color:#c6d5ee
+  }
+  .pill b{color:var(--gold);font-family:var(--mono);font-size:14px;letter-spacing:.02em}
+  .pill button{
+    all:unset;cursor:pointer;color:inherit;font:inherit;display:inline-flex;align-items:center;gap:5px
+  }
+  .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0}
+  .feats div{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:13px;padding:9px 4px 8px;text-align:center}
+  .feats b{display:block;font-family:var(--ui);font-weight:400;font-size:21px;color:var(--gold);line-height:1.1}
+  .feats span{display:block;font-size:10.5px;color:#c6d5ee;margin-top:2px}
+  .feats i{display:block;font-style:normal;font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:#64789b;margin-top:3px}
+  .legend{font-family:var(--mono);font-size:10px;letter-spacing:.13em;color:#6d80a1;margin:12px 0 0;text-transform:uppercase}
+  .foot{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));font-size:10px;color:#4e5d78;margin:0;letter-spacing:.02em}
+
+  /* ============ PLAY ============ */
+  #screen-play{padding:calc(56px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom));gap:0;justify-content:center}
+  .hud{position:absolute;top:calc(10px + env(safe-area-inset-top));left:14px;right:14px;display:flex;align-items:center;gap:10px;height:34px;flex:0 0 auto}
+  .play-foot{position:absolute;left:0;right:0;bottom:calc(9px + env(safe-area-inset-bottom));text-align:center;font-size:9.5px;color:#43506a;letter-spacing:.02em}
+  .quit{
+    all:unset;cursor:pointer;flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+    color:#8698b8;font-size:11px;line-height:1;background:rgba(255,255,255,.05);border:1px solid var(--line);
+    transition:background .15s,color .15s
+  }
+  .quit:active{background:rgba(255,255,255,.12);color:#fff}
+  .confirm{
+    position:absolute;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:24px;
+    background:rgba(4,7,13,.78);backdrop-filter:blur(3px)
+  }
+  .confirm.on{display:flex}
+  .confirm .cbox{
+    width:100%;max-width:300px;border-radius:18px;padding:18px 16px 14px;text-align:center;
+    background:linear-gradient(170deg,#1a2740,#101828);border:1px solid rgba(160,190,245,.24);
+    box-shadow:0 20px 44px rgba(0,0,0,.6)
+  }
+  .confirm b{display:block;font-family:var(--ui);font-weight:400;font-size:18px;color:#f2f7ff}
+  .confirm span{display:block;font-size:12px;color:#93a7c8;margin-top:6px}
+  .confirm .crow{display:flex;gap:8px;margin-top:14px}
+  .confirm .crow button{flex:1;border:0;border-radius:12px;padding:11px 8px;font-family:var(--ui);font-size:14px;cursor:pointer}
+  .confirm #c-cont{background:linear-gradient(180deg,#ffc75a,#f2941f);color:#2a1a02}
+  .confirm #c-quit{background:rgba(255,255,255,.08);color:#cfdbf0;border:1px solid var(--line)}
+  .hud .score{position:relative;display:flex;align-items:baseline;gap:5px;min-width:78px}
+  .hud .score em{font-style:normal;font-size:10px;letter-spacing:.18em;color:var(--muted);font-family:var(--mono)}
+  .hud .score b{font-family:var(--mono);font-size:21px;color:var(--gold);letter-spacing:.03em;line-height:1}
+  .hud .trace{flex:1;height:24px;min-width:0;border-radius:6px;background:rgba(255,255,255,.03);border:1px solid var(--line);overflow:hidden;position:relative}
+  .hud .trace svg{display:block;width:100%;height:100%}
+  .hud .trace .pen{
+    stroke-dasharray:6 122;animation:pen 2.6s linear infinite
+  }
+  @keyframes pen{from{stroke-dashoffset:0}to{stroke-dashoffset:-128}}
+  .hud .num{font-family:var(--mono);font-size:16px;letter-spacing:.06em;color:#dbe6f8;min-width:52px;text-align:right}
+  .hud .num i{font-style:normal;color:#63748f;font-size:12px}
+
+  .stage{position:relative;height:clamp(80px,20vh,168px);flex:0 0 auto;margin:0 0 8px}
+  .stage .who{position:absolute;bottom:0;width:clamp(66px,14vh,120px);height:100%}
+  .stage .who.agent{left:-4px}
+  .stage .who.alex{right:-2px}
+  .stage .who svg{width:100%;height:100%;overflow:visible}
+  .bubble{
+    position:absolute;left:50%;bottom:2px;transform:translateX(-50%);padding:5px 12px;border-radius:12px;font-size:12px;line-height:1.3;
+    background:rgba(12,20,36,.9);border:1px solid rgba(160,190,245,.28);color:#dfe9fb;
+    opacity:0;transition:opacity .18s;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.45);z-index:4
+  }
+  .bubble b{font-weight:400;color:#ffe5ad}
+  .bubble.show{opacity:1}
+
+  .streak{
+    position:absolute;left:50%;top:4px;transform:translate(-50%,-14px) scale(.7);opacity:0;
+    font-family:var(--display);font-size:17px;color:#2a1a02;padding:4px 12px 5px;border-radius:999px;
+    background:linear-gradient(180deg,#ffe08a,#f7b73c);box-shadow:0 4px 16px rgba(247,183,60,.55);
+    transition:transform .22s cubic-bezier(.2,1.6,.4,1),opacity .2s;white-space:nowrap;z-index:5
+  }
+  .streak.show{opacity:1;transform:translate(-50%,0) scale(1)}
+
+  .card{
+    position:relative;display:flex;flex-direction:column;flex:0 0 auto;height:clamp(230px,40vh,352px);margin-top:14px;border-radius:20px;padding:13px 15px 14px;
+    background:linear-gradient(165deg,#1a2842,#0f1830 65%);
+    border:1px solid rgba(160,190,245,.22);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 30px rgba(0,0,0,.5);
+    transition:transform .18s ease,box-shadow .18s ease
+  }
+  .card::after{
+    content:"";position:absolute;inset:5px;border:1px dashed rgba(160,190,245,.14);border-radius:13px;pointer-events:none
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#7d90b2;text-transform:uppercase}
+  .card-top .tag{color:var(--amber);border:1px solid rgba(247,183,60,.4);border-radius:999px;padding:2px 8px 1px;background:rgba(247,183,60,.08)}
+  .card-body{display:flex;align-items:center;gap:14px;margin-top:11px;flex:1 1 auto;min-height:clamp(92px,14vh,132px)}  .hero{
+    position:relative;
+    flex:0 0 auto;width:clamp(72px,14vh,118px);height:clamp(72px,14vh,118px);border-radius:20px;display:grid;place-items:center;
+    background:radial-gradient(70% 70% at 40% 30%,#2b3d60,#16203a);
+    border:1px solid rgba(170,200,250,.22);
+    box-shadow:inset 0 2px 8px rgba(0,0,0,.5),0 4px 12px rgba(0,0,0,.35)
+  }
+  .hero .glyph{font-family:var(--display);font-size:clamp(34px,6.4vh,54px);color:var(--cream);line-height:1}
+  .hero .glyph.wide{font-size:clamp(22px,3.6vh,32px);letter-spacing:-.02em}
+  .hero .glyph.xwide{font-size:clamp(15px,2.5vh,21px);letter-spacing:-.03em;white-space:nowrap}
+  .qtext{min-width:0;flex:1}
+  .q-main{margin:0;font-size:clamp(17px,2.55vh,22px);font-weight:700;line-height:1.26;color:#ffffff;letter-spacing:-.005em;overflow-wrap:anywhere}
+  .q-sub{margin:8px 0 0;font-size:clamp(13px,1.85vh,16px);font-weight:400;line-height:1.42;color:#a3b6d4;word-break:keep-all}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#5f7297;text-transform:uppercase;padding-top:6px}
+  .card-foot b{font-family:var(--ui);font-weight:400;color:#8296b8;letter-spacing:.02em;font-size:10.5px;text-transform:none}
+  .card.stamp-ok{box-shadow:inset 0 0 0 2px rgba(47,211,155,.55),0 0 34px rgba(47,211,155,.28)}
+  .card.stamp-no{box-shadow:inset 0 0 0 2px rgba(239,77,61,.6),0 0 34px rgba(239,77,61,.3)}
+  .card.shake{animation:shake .34s}
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    15%{transform:translateX(-7px) rotate(-.6deg)}
+    40%{transform:translateX(6px) rotate(.5deg)}
+    65%{transform:translateX(-4px)}
+    85%{transform:translateX(3px)}
+  }
+
+  .verdict{
+    position:absolute;inset:-5px -12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5px;border-radius:18px;
+    background:rgba(5,9,16,.93);box-shadow:0 6px 20px rgba(0,0,0,.6);
+    opacity:0;transform:scale(.7) rotate(-7deg);
+    transition:opacity .14s,transform .22s cubic-bezier(.2,2,.4,1);
+    pointer-events:none;z-index:6
+  }
+  .verdict.show{opacity:1;transform:scale(1) rotate(-5deg)}
+  .verdict b{font-family:var(--display);font-size:clamp(17px,2.9vh,24px);letter-spacing:.01em;line-height:1.1;white-space:nowrap}
+  .verdict span{font-family:var(--mono);font-size:clamp(9px,1.3vh,11px);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+  .verdict.ok b{color:var(--green);text-shadow:0 0 18px rgba(47,211,155,.7)}
+  .verdict.ok span{color:#9ef0d2}
+  .verdict.no b{color:#ff6f5f;text-shadow:0 0 18px rgba(239,77,61,.7)}
+  .verdict.no span{color:#ffb4a8}
+
+  .timer{display:flex;align-items:center;gap:9px;flex:0 0 auto;margin:11px 0 0}
+  .timer .track{position:relative;flex:1;height:12px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+  .timer .fill{
+    position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:999px;
+    background:linear-gradient(90deg,#ffd77a,#f7b73c);transition:background .25s
+  }
+  .timer .ticks{position:absolute;inset:0;display:flex}
+  .timer .ticks i{flex:1;border-right:1px solid rgba(5,8,15,.55)}
+  .timer .ticks i:last-child{border-right:0}
+  .timer.hot .fill{background:linear-gradient(90deg,#ff7a5f,#ef4d3d)}
+  .timer .tnum{font-family:var(--mono);font-size:15px;color:#c9d7ee;min-width:34px;text-align:right;letter-spacing:.04em}
+  .timer.hot .tnum{color:#ff8b7c}
+
+  .answers{display:flex;gap:10px;flex:0 0 auto;margin-top:16px;padding-top:0}
+  .ans{
+    position:relative;flex:1;border:0;border-radius:20px;padding:clamp(13px,2.6vh,22px) 6px clamp(11px,2vh,17px);cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--ui);
+    transition:transform .07s,filter .12s;
+    box-shadow:0 7px 0 rgba(0,0,0,.45),0 12px 22px rgba(0,0,0,.35)
+  }
+  .ans b{font-family:var(--ui);font-weight:400;font-size:clamp(34px,5.6vh,52px);line-height:1;letter-spacing:.02em}
+  .ans span{font-size:11.5px;letter-spacing:.06em;opacity:.9}
+  .ans.o{background:linear-gradient(180deg,#2ef0ad,#12a878);color:#04241a}
+  .ans.x{background:linear-gradient(180deg,#ff7a66,#d62f20);color:#2a0703}
+  .ans:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.45)}
+  .ans[disabled]{filter:brightness(.62) saturate(.65)}
+  .ans.pick{outline:3px solid rgba(255,255,255,.9);outline-offset:-3px;filter:none}
+
+  .pop{
+    position:absolute;left:100%;top:-2px;margin-left:4px;font-family:var(--display);font-size:17px;color:var(--gold);pointer-events:none;z-index:40;
+    text-shadow:0 2px 8px rgba(0,0,0,.8);animation:pop 1s ease-out forwards
+  }
+  @keyframes pop{0%{opacity:0;transform:translateY(0) scale(.7)}25%{opacity:1;transform:translateY(-10px) scale(1.1)}100%{opacity:0;transform:translateY(-46px) scale(1)}}
+  .spark{position:absolute;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:39;animation:spark .8s ease-out forwards}
+  @keyframes spark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+
+  /* ============ RESULT ============ */
+  #screen-result{padding:calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));overflow-y:auto}
+  #screen-result .sheet{margin:auto 0}
+  .sheet{
+    position:relative;border-radius:14px;padding:18px 16px 16px;color:#1d2331;
+    background:
+      linear-gradient(180deg,#f7efdb,#efe3c4),
+      var(--paper);
+    box-shadow:0 22px 44px rgba(0,0,0,.55);
+    border:1px solid #d9c9a3
+  }
+  .sheet::before{
+    content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(120,95,50,.06) 0 1px,transparent 1px 26px);
+    mix-blend-mode:multiply
+  }
+  .sheet .filetop{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:#8a7452;text-transform:uppercase}
+  .sheet h2{margin:10px 0 0;font-family:var(--display);font-size:25px;letter-spacing:-.01em;color:#1b2333;line-height:1.1}
+  .sheet .sub{margin:4px 0 0;font-size:12px;color:#6b5c44;letter-spacing:.01em}
+  .stamp{
+    position:absolute;top:44px;right:14px;transform:rotate(-13deg);
+    border:3px solid #b23122;color:#b23122;border-radius:8px;padding:4px 9px 2px;
+    font-family:var(--display);font-size:19px;letter-spacing:.08em;opacity:.86;
+    box-shadow:inset 0 0 0 1px rgba(178,49,34,.35);mix-blend-mode:multiply
+  }
+  .rank-box{margin-top:14px;display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:rgba(255,255,255,.42);border:1px solid rgba(150,125,80,.28)}
+  .rank-box .rbadge{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#e8eef8;background:linear-gradient(160deg,#3a4a6b,#1b2437);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+  .rank-box.gold .rbadge{background:linear-gradient(160deg,#ffd77a,#c8892a);color:#5a3a06}
+  .rank-box .rtxt b{display:block;font-size:16px;color:#1b2333}
+  .rank-box .rtxt span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#7d6a4d;text-transform:uppercase}
+  .score-line{display:flex;align-items:flex-end;gap:8px;margin-top:14px}
+  .score-line .big{font-family:var(--mono);font-size:44px;line-height:.9;color:#1b2333;letter-spacing:.01em}
+  .score-line .unit{font-size:12px;color:#7d6a4d;padding-bottom:4px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .grid3 div{background:rgba(255,255,255,.45);border:1px solid rgba(150,125,80,.25);border-radius:9px;padding:8px 6px;text-align:center}
+  .grid3 em{display:block;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:#8a7452;text-transform:uppercase}
+  .grid3 b{display:block;font-size:17px;color:#1b2333;margin-top:2px}
+  .verdictline{margin-top:12px;font-size:12.5px;line-height:1.5;color:#4c4232;padding:10px 11px;border-left:3px solid #b23122;background:rgba(178,49,34,.06);word-break:keep-all}
+  .wrongbox{margin-top:12px}
+  .wrongbox h3{margin:0 0 6px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#8a7452;text-transform:uppercase}
+  .wrongitem{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-top:1px dashed rgba(150,125,80,.4);font-size:12px;line-height:1.35;color:#3b3325}
+  .wrongitem .no{font-family:var(--mono);font-size:10px;color:#8a7452;padding-top:2px;min-width:20px}
+  .wrongitem .ans-mark{font-family:var(--display);font-size:12px;padding:1px 5px;border-radius:5px;color:#fff;flex:0 0 auto}
+  .wrongitem .ans-label{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:#8a7452;padding-top:3px;flex:0 0 auto}
+  .wrongitem .ans-mark.o{background:#1f8f68}
+  .wrongitem .ans-mark.x{background:#b23122}
+  .wrongitem .wtxt{flex:1;min-width:0;font-size:12.5px;font-weight:700;line-height:1.3;color:#2a2519;overflow-wrap:anywhere}
+  .wrongitem em{display:block;font-style:normal;font-size:10.5px;font-weight:400;color:#8a7452;margin-top:2px;line-height:1.35}
+  .none-wrong{margin-top:12px;font-size:12px;color:#1f8f68;background:rgba(31,143,104,.1);border:1px dashed rgba(31,143,104,.4);border-radius:9px;padding:9px 11px}
+  .result-actions{display:flex;flex-direction:column;gap:9px;margin-top:14px;flex:0 0 auto}
+  .btn-again{
+    border:0;border-radius:15px;padding:15px;cursor:pointer;font-family:var(--ui);font-size:19px;
+    background:linear-gradient(180deg,#ffc75a,#f2941f);color:#2a1a02;
+    box-shadow:0 6px 0 #94550a,0 12px 22px rgba(0,0,0,.4)
+  }
+  .btn-again:active{transform:translateY(4px);box-shadow:0 2px 0 #94550a}
+  .btn-share{
+    display:block;text-align:center;text-decoration:none;border-radius:13px;padding:12px;
+    font-size:13.5px;color:#dbe6f8;border:1px solid var(--line);background:rgba(255,255,255,.04)
+  }
+  .result-foot{margin:10px 0 0;text-align:center;font-size:10px;color:#4e5d78;flex:0 0 auto}
+
+  /* compact phones */
+  @media (max-height:760px){
+    .cast{height:clamp(120px,20vh,160px)}
+    .logo{font-size:clamp(46px,15vw,60px)}
+    .tagline{font-size:13px}
+    .ans span{font-size:10.5px}
+    .q-main{font-size:clamp(16px,2.3vh,19px)}
+    .q-sub{font-size:13px}
+  }
+  @media (max-height:660px){
+    .cast{height:112px}
+    .logo{font-size:clamp(40px,13vw,52px)}
+    .btn-start{padding:12px;font-size:19px}
+    .stage{height:78px}
+    .stage .who{width:66px}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= TITLE ================= -->
+  <section id="screen-title" class="screen on">
+    <p class="kicker"><i></i>사건 파일 #001 · 진실인가 거짓인가</p>
+
+    <div class="brand">
+      <h1 class="logo">한글<span>탐정</span></h1>
+      <p class="logo-en">HANGUL DETECTIVE</p>
+    </div>
+
+    <div class="cast">
+      <div class="who" id="title-agent"></div>
+      <div class="who big" id="title-alex"></div>
+    </div>
+
+    <p class="tagline">한글 다 안다고? <b>10초</b> 안에<br>진실인지 거짓인지 판정하라</p>
+    <p class="tagline-en">Truth or lie — you have 10 seconds</p>
+
+    <button id="btn-start" class="btn-start">수사 시작<small>START INVESTIGATION</small></button>
+
+    <div class="meta-row">
+      <span class="pill">최고 기록 <b id="best-score">0</b>점</span>
+      <span class="pill" id="best-rank">아직 수사 기록 없음</span>
+      <span class="pill"><button id="btn-sound" aria-label="소리 켜기/끄기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6h3l5 4V5L7 9H4z" fill="currentColor" stroke="none"/><path id="snd-wave" d="M16 9c1.2 1.2 1.2 4.8 0 6"/><path id="snd-wave2" d="M19 6.5c2.4 2.4 2.4 8.6 0 11"/></svg><span id="snd-label">소리 켜짐</span></button></span>
+    </div>
+
+    <div class="feats">
+      <div><b>30</b><span>증거 문제</span><i>QUESTIONS</i></div>
+      <div><b>10초</b><span>판정 제한</span><i>TIME LIMIT</i></div>
+      <div><b>x2+</b><span>연속 보너스</span><i>STREAK</i></div>
+    </div>
+    <p class="legend">O 진실 · X 거짓 · 키보드도 가능</p>
+    <p class="foot">© 2026 파랑새야. All rights reserved.</p>
+  </section>
+
+  <!-- ================= PLAY ================= -->
+  <section id="screen-play" class="screen">
+    <div class="hud">
+      <button id="btn-quit" class="quit" aria-label="수사 그만두기">✕</button>
+      <div class="score"><em>SCORE</em><b id="score">0</b></div>
+      <div class="trace">
+        <svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 12 L10 12 L14 5 L18 19 L22 12 L40 12 L44 8 L48 16 L52 12 L70 12 L74 3 L78 21 L82 12 L100 12 L104 7 L108 17 L112 12 L130 12 L134 4 L138 20 L142 12 L160 12 L164 8 L168 16 L172 12 L200 12"
+                fill="none" stroke="rgba(255,120,90,.55)" stroke-width="1.4"/>
+          <path class="pen" d="M0 12 L10 12 L14 5 L18 19 L22 12 L40 12 L44 8 L48 16 L52 12 L70 12 L74 3 L78 21 L82 12 L100 12 L104 7 L108 17 L112 12 L130 12 L134 4 L138 20 L142 12 L160 12 L164 8 L168 16 L172 12 L200 12"
+                fill="none" stroke="#7ee0ff" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="num"><span id="qnum">01</span><i>/30</i></div>
+    </div>
+
+    <div class="stage">
+      <div class="who agent" id="play-agent"></div>
+      <div class="who alex" id="play-alex"></div>
+      <div class="bubble" id="caption">요원 <b>…거짓말.</b></div>
+      <div class="streak" id="streak">연속 정답 x2</div>
+    </div>
+
+    <div class="card" id="card">
+      <div class="card-top">
+        <span class="evidence">증거 <span id="ev-no">01</span></span>
+        <span class="tag" id="q-tag">단어</span>
+      </div>
+      <div class="card-body">
+        <div class="hero" id="hero"><span class="glyph" id="hero-glyph">물</span>
+          <div class="verdict" id="verdict"><b id="verdict-main">정답!</b><span id="verdict-sub">O 진실</span></div>
+        </div>
+        <div class="qtext">
+          <p class="q-main" id="q-en">‘물’ means ‘water’ in English.</p>
+          <p class="q-sub" id="q-ko">‘물’은 영어로 ‘water’이다.</p>
+        </div>
+      </div>
+      <div class="card-foot"><span>담당 요원 A-1</span><b>10초 내 판정</b></div>
+    </div>
+
+    <div class="timer" id="timer">
+      <div class="track">
+        <div class="fill" id="tfill"></div>
+        <div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="tnum" id="tnum">10.0</div>
+    </div>
+
+    <div class="answers">
+      <button class="ans o" id="btn-o" data-val="true"><b>O</b><span>진실 TRUE</span></button>
+      <button class="ans x" id="btn-x" data-val="false"><b>X</b><span>거짓 LIE</span></button>
+    </div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="screen-result" class="screen">
+    <div class="sheet">
+      <div class="filetop"><span>사건 파일 #001</span><span>판정 완료</span></div>
+      <h2>수사 종결 보고서</h2>
+      <p class="sub">거짓말 탐지기 요원의 공식 판정</p>
+      <div class="stamp" id="stamp">종결</div>
+
+      <div class="rank-box" id="rank-box">
+        <div class="rbadge" id="rank-badge"></div>
+        <div class="rtxt"><b id="rank-name">견습 탐정</b><span id="rank-en">Rookie Detective</span></div>
+      </div>
+
+      <div class="score-line">
+        <span class="big" id="final-score">0</span>
+        <span class="unit" id="max-unit">점 / 최고 8,250점</span>
+      </div>
+
+      <div class="grid3">
+        <div><em>정답</em><b id="st-correct">0/30</b></div>
+        <div><em>최고 연속</em><b id="st-streak">0</b></div>
+        <div><em>정확도</em><b id="st-acc">0%</b></div>
+      </div>
+
+      <p class="verdictline" id="verdict-line">—</p>
+
+      <div class="wrongbox" id="wrongbox">
+        <h3>오답 노트 · 정답 확인</h3>
+        <div id="wrong-list"></div>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn-again" id="btn-again">다시 수사하기</button>
+      <a class="btn-share" href="prompt:한글 탐정 수사 결과를 정리해서 알려줘">결과를 아삭에게 보내기</a>
+    </div>
+    <p class="result-foot">© 2026 파랑새야. All rights reserved.</p>
+  </section>
+
+  <div class="confirm" id="confirm">
+    <div class="cbox">
+      <b>수사를 그만둘까요?</b>
+      <span>지금 나가면 이번 점수는 기록되지 않아요.</span>
+      <div class="crow">
+        <button id="c-cont">계속 수사</button>
+        <button id="c-quit">나가기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- quiz data ---------------- */
+  var Q = [
+    {h:"나",     tag:"단어", ko:"‘나’는 영어로 ‘I’ 또는 ‘me’이다.", en:"‘나’ means ‘I’ or ‘me’ in English.", a:true},
+    {h:"물",     tag:"단어", ko:"‘물’은 영어로 ‘water’이다.", en:"‘물’ means ‘water’ in English.", a:true},
+    {h:"불",     tag:"단어", ko:"‘불’은 영어로 ‘fire’이다.", en:"‘불’ means ‘fire’ in English.", a:true},
+    {h:"우유",   tag:"단어", ko:"‘우유’는 영어로 ‘milk’이다.", en:"‘우유’ means ‘milk’ in English.", a:true},
+    {h:"개",     tag:"단어", ko:"‘개’는 영어로 ‘dog’이다.", en:"‘개’ means ‘dog’ in English.", a:true},
+    {h:"고양이", tag:"단어", ko:"‘고양이’는 영어로 ‘dog’이다.", en:"‘고양이’ means ‘dog’ in English.", a:false},
+    {h:"집",     tag:"단어", ko:"‘집’은 영어로 ‘house’이다.", en:"‘집’ means ‘house’ in English.", a:true},
+    {h:"책",     tag:"단어", ko:"‘책’은 영어로 ‘book’이다.", en:"‘책’ means ‘book’ in English.", a:true},
+    {h:"피자",   tag:"단어", ko:"‘피자’는 영어로 ‘pizza’이다.", en:"‘피자’ means ‘pizza’ in English.", a:true},
+    {h:"치즈",   tag:"단어", ko:"‘치즈’는 영어로 ‘banana’이다.", en:"‘치즈’ means ‘banana’ in English.", a:false},
+    {h:"김치",   tag:"단어", ko:"‘김치’는 영어로 ‘kimchi’이다.", en:"‘김치’ means ‘kimchi’ in English.", a:true},
+    {h:"밥",     tag:"단어", ko:"‘밥’은 영어로 ‘bread’이다.", en:"‘밥’ means ‘bread’ in English.", a:false},
+    {h:"엄마",   tag:"단어", ko:"‘엄마’는 영어로 ‘mother’이다.", en:"‘엄마’ means ‘mother’ in English.", a:true},
+    {h:"아빠",   tag:"단어", ko:"‘아빠’는 영어로 ‘mother’이다.", en:"‘아빠’ means ‘mother’ in English.", a:false},
+    {h:"손",     tag:"단어", ko:"‘손’은 영어로 ‘foot’이다.", en:"‘손’ means ‘foot’ in English.", a:false},
+    {h:"눈",     tag:"단어", ko:"‘눈’은 영어로 ‘eye’ 또는 ‘snow’이다.", en:"‘눈’ means ‘eye’ or ‘snow’ in English.", a:true},
+    {h:"하늘",   tag:"단어", ko:"‘하늘’은 영어로 ‘sky’이다.", en:"‘하늘’ means ‘sky’ in English.", a:true},
+    {h:"별",     tag:"단어", ko:"‘별’은 영어로 ‘star’이다.", en:"‘별’ means ‘star’ in English.", a:true},
+    {h:"달",     tag:"단어", ko:"‘달’은 영어로 ‘sun’이다.", en:"‘달’ means ‘sun’ in English.", a:false},
+    {h:"나무",   tag:"단어", ko:"‘나무’는 영어로 ‘tree’이다.", en:"‘나무’ means ‘tree’ in English.", a:true},
+    {h:"꽃",     tag:"단어", ko:"‘꽃’은 영어로 ‘flower’이다.", en:"‘꽃’ means ‘flower’ in English.", a:true},
+    {h:"사과",   tag:"단어", ko:"‘사과’는 영어로 ‘banana’이다.", en:"‘사과’ means ‘banana’ in English.", a:false},
+    {h:"친구",   tag:"단어", ko:"‘친구’는 영어로 ‘friend’이다.", en:"‘친구’ means ‘friend’ in English.", a:true},
+    {h:"사랑",   tag:"단어", ko:"‘사랑’은 영어로 ‘love’이다.", en:"‘사랑’ means ‘love’ in English.", a:true},
+    {h:"안녕",   tag:"단어", ko:"‘안녕’은 영어로 ‘hello’이다.", en:"‘안녕’ means ‘hello’ in English.", a:true},
+    {h:"감사합니다", tag:"단어", ko:"‘감사합니다’는 영어로 ‘thank you’이다.", en:"‘감사합니다’ means ‘thank you’ in English.", a:true},
+    {h:"차",     tag:"단어", ko:"‘차’는 영어로 ‘car’ 또는 ‘tea’이다.", en:"‘차’ means ‘car’ or ‘tea’ in English.", a:true},
+    {h:"버스",   tag:"단어", ko:"‘버스’는 영어로 ‘train’이다.", en:"‘버스’ means ‘train’ in English.", a:false},
+    {h:"바다",   tag:"단어", ko:"‘바다’는 영어로 ‘sea’이다.", en:"‘바다’ means ‘sea’ in English.", a:true},
+    {h:"산",     tag:"단어", ko:"‘산’은 영어로 ‘mountain’이다.", en:"‘산’ means ‘mountain’ in English.", a:true}
+  ];
+  var PER = 10000;              // 10초 제한
+  var TOTAL = Q.length;
+
+  /* ---------------- characters (inline SVG) ---------------- */
+  function agentSVG(mood, uid){
+    var glassesY = mood === "shock" ? -11 : 0;
+    var glassesRot = mood === "shock" ? -7 : 0;
+    var mouth = mood === "shock"
+      ? '<ellipse cx="65" cy="76" rx="7" ry="6" fill="#7d3b2c"/>'
+      : '<path d="M57 76 H73" stroke="#8a4a34" stroke-width="3" stroke-linecap="round"/>';
+    var eyes = mood === "shock"
+      ? '<circle cx="51" cy="55" r="3.4" fill="#20263a"/><circle cx="79" cy="55" r="3.4" fill="#20263a"/>'
+      : '';
+    return ''+
+    '<svg viewBox="0 0 130 150" aria-hidden="true">'+
+      '<defs>'+
+        '<radialGradient id="skin'+uid+'" cx="36%" cy="26%" r="80%">'+
+          '<stop offset="0" stop-color="#ffd9ba"/><stop offset="1" stop-color="#dda074"/></radialGradient>'+
+        '<linearGradient id="suit'+uid+'" x1="0" y1="0" x2="0" y2="1">'+
+          '<stop offset="0" stop-color="#37435f"/><stop offset="1" stop-color="#0e1524"/></linearGradient>'+
+      '</defs>'+
+      '<ellipse cx="65" cy="145" rx="40" ry="6" fill="#000" opacity=".4"/>'+
+      /* left arm, torso, right arm */
+      '<path d="M41 148 C41 127 44 113 50 105 L58 111 C53 119 51 132 51 148 Z" fill="#202a44"/>'+
+      '<path d="M41 148 C41 119 50 102 65 102 C80 102 89 119 89 148 Z" fill="url(#suit'+uid+')"/>'+
+      '<path d="M89 148 C89 127 86 113 80 105 L72 111 C77 119 79 132 79 148 Z" fill="#202a44"/>'+
+      '<path d="M57 104 L65 113 L73 104 L70 101 L60 101 Z" fill="#e9eff9"/>'+
+      '<path d="M65 113 L61 122 L65 135 L69 122 Z" fill="#b8233a"/>'+
+      '<path d="M57 104 L48 140" stroke="#161f36" stroke-width="2.2" fill="none"/>'+
+      '<path d="M73 104 L82 140" stroke="#161f36" stroke-width="2.2" fill="none"/>'+
+      '<circle cx="80" cy="128" r="3.4" fill="#c9d4e6" opacity=".75"/>'+
+      '<rect x="56" y="86" width="18" height="18" rx="9" fill="#d1936a"/>'+
+      '<rect x="33" y="19" width="64" height="69" rx="31" fill="url(#skin'+uid+')"/>'+
+      '<circle cx="33" cy="56" r="6" fill="#e9b78f"/><circle cx="97" cy="56" r="6" fill="#e9b78f"/>'+
+      '<path d="M33 50 C33 26 45 14 65 14 C85 14 97 26 97 50 C94 42 90 38 85 37 C78 35 76 41 65 41 C54 41 52 35 45 37 C40 38 35 43 33 50 Z" fill="#131926"/>'+
+      '<path d="M40 40 C43 31 50 27 57 26" stroke="#39455f" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>'+
+      '<g transform="translate(0,'+glassesY+') rotate('+glassesRot+' 65 52)">'+
+        '<rect x="38" y="43" width="24" height="17" rx="8" fill="#090d15"/>'+
+        '<rect x="68" y="43" width="24" height="17" rx="8" fill="#090d15"/>'+
+        '<rect x="60" y="49" width="10" height="3.2" rx="1.6" fill="#090d15"/>'+
+        '<path d="M41 47 L50 47" stroke="#7d94c4" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>'+
+        '<path d="M71 47 L80 47" stroke="#7d94c4" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>'+
+      '</g>'+
+      eyes+
+      mouth+
+      '<circle cx="101" cy="62" r="3.6" fill="#cfd8e8"/>'+
+      '<path d="M101 66 C106 72 99 80 95 85" stroke="#cfd8e8" stroke-width="2" fill="none" stroke-linecap="round" opacity=".9"/>'+
+    '</svg>';
+  }
+  function alexSVG(mood, uid){
+    var mouth = mood === "cheer"
+      ? '<path d="M55 71 C55 83 75 83 75 71 Z" fill="#8a3b2f"/><path d="M59 75 C63 80 67 80 71 75 Z" fill="#f0716f"/>'
+      : (mood === "worry"
+        ? '<ellipse cx="65" cy="74" rx="5" ry="6" fill="#8a3b2f"/>'
+        : '<path d="M57 72 C61 79 69 79 73 72" stroke="#8a3b2f" stroke-width="3" fill="none" stroke-linecap="round"/>');
+    var eyes = mood === "cheer"
+      ? '<path d="M42 52 C45 46 51 46 54 52" stroke="#232a3c" stroke-width="3" fill="none" stroke-linecap="round"/>'+
+        '<path d="M76 52 C79 46 85 46 88 52" stroke="#232a3c" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      : '<ellipse cx="48" cy="51" rx="8" ry="8.6" fill="#fff"/><ellipse cx="82" cy="51" rx="8" ry="8.6" fill="#fff"/>'+
+        '<circle cx="48.6" cy="52" r="4.6" fill="#26314a"/><circle cx="82.6" cy="52" r="4.6" fill="#26314a"/>'+
+        '<circle cx="50.6" cy="49.4" r="1.8" fill="#fff"/><circle cx="84.6" cy="49.4" r="1.8" fill="#fff"/>';
+    return ''+
+    '<svg viewBox="0 0 130 150" aria-hidden="true">'+
+      '<defs>'+
+        '<radialGradient id="skinB'+uid+'" cx="36%" cy="26%" r="80%">'+
+          '<stop offset="0" stop-color="#ffe2c8"/><stop offset="1" stop-color="#e2a87e"/></radialGradient>'+
+        '<linearGradient id="hood'+uid+'" x1="0" y1="0" x2="0" y2="1">'+
+          '<stop offset="0" stop-color="#ff9f52"/><stop offset="1" stop-color="#dd621b"/></linearGradient>'+
+        '<radialGradient id="curl'+uid+'" cx="34%" cy="24%" r="82%">'+
+          '<stop offset="0" stop-color="#ffe6a0"/><stop offset="1" stop-color="#dda03a"/></radialGradient>'+
+      '</defs>'+
+      '<ellipse cx="65" cy="145" rx="38" ry="6" fill="#000" opacity=".4"/>'+
+      '<path d="M39 120 C33 88 46 68 65 68 C84 68 97 88 91 120 Z" fill="#c95a18"/>'+
+      '<path d="M40 148 C40 124 48 107 65 107 C82 107 90 124 90 148 Z" fill="url(#hood'+uid+')"/>'+
+      '<path d="M41 148 C41 128 43 115 49 108 L56 115 C51 123 49 134 49 148 Z" fill="#f79146"/>'+
+      '<path d="M89 148 C89 128 87 115 81 108 L74 115 C79 123 81 134 81 148 Z" fill="#f79146"/>'+
+      '<ellipse cx="65" cy="106" rx="17" ry="6" fill="#ffd9b3"/>'+
+      '<path d="M84 110 L93 148 L85 148 L77 114 Z" fill="#3d4a63"/>'+
+      '<path d="M89 116 L93 116 L93 122 L89 122 Z" fill="#93a2c0"/>'+
+      '<rect x="56" y="86" width="18" height="18" rx="9" fill="#d79c6f"/>'+
+      '<rect x="34" y="21" width="62" height="67" rx="30" fill="url(#skinB'+uid+')"/>'+
+      '<g fill="url(#curl'+uid+')">'+
+        '<circle cx="43" cy="41" r="11"/><circle cx="55" cy="30" r="12"/><circle cx="70" cy="27" r="12"/>'+
+        '<circle cx="84" cy="34" r="11"/><circle cx="92" cy="47" r="9.5"/><circle cx="39" cy="55" r="8.5"/>'+
+        '<circle cx="93" cy="59" r="7.5"/><circle cx="65" cy="24" r="10"/>'+
+      '</g>'+
+      '<path d="M47 34 C51 28 58 25 64 26" stroke="#fff3c6" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".75"/>'+
+      eyes+
+      mouth+
+      '<g fill="#d08a5c" opacity=".85"><circle cx="42" cy="62" r="1.5"/><circle cx="47" cy="65" r="1.4"/><circle cx="52" cy="62" r="1.4"/>'+
+        '<circle cx="88" cy="62" r="1.5"/><circle cx="83" cy="65" r="1.4"/><circle cx="78" cy="62" r="1.4"/></g>'+
+      '<ellipse cx="44" cy="59" rx="5" ry="3" fill="#ef8f7a" opacity=".35"/>'+
+      '<ellipse cx="86" cy="59" rx="5" ry="3" fill="#ef8f7a" opacity=".35"/>'+
+    '</svg>';
+  }
+
+  /* ---------------- audio ---------------- */
+  var AC = null, soundOn = true, unlocked = false;
+  try { soundOn = localStorage.getItem("hd_sound") !== "0"; } catch(e){}
+  function ctx(){
+    if(!soundOn) return null;
+    var C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return null;
+    if(!AC){ try{ AC = new C(); }catch(e){ return null; } }
+    if(AC.state === "suspended"){ try{ AC.resume(); }catch(e){} }
+    return AC;
+  }
+  function tone(freq, dur, type, vol, glideTo, delay){
+    var c = ctx(); if(!c) return;
+    var t0 = c.currentTime + (delay||0);
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type || "sine";
+    o.frequency.setValueAtTime(freq, t0);
+    if(glideTo) o.frequency.exponentialRampToValueAtTime(Math.max(40,glideTo), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || .12, t0 + .012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t0); o.stop(t0 + dur + .02);
+  }
+  var S = {
+    tick:   function(hot){ tone(hot?1500:1050, .05, "square", hot?.09:.055, hot?900:760); },
+    ok:     function(){ tone(880,.10,"sine",.14); tone(1318,.16,"sine",.13,null,.085); },
+    no:     function(){ tone(190,.34,"sawtooth",.16,88); tone(120,.3,"square",.08,70,.03); },
+    combo:  function(){ [1046,1318,1568,2093].forEach(function(f,i){ tone(f,.09,"triangle",.10,null,i*.055); }); },
+    alarm:  function(){ tone(680,.30,"sine",.12,1200); tone(680,.30,"sine",.11,1200,.34); },
+    start:  function(){ [523,659,784,1046].forEach(function(f,i){ tone(f,.14,"triangle",.10,null,i*.07); }); },
+    finish: function(){ [784,988,1175,1568].forEach(function(f,i){ tone(f,.16,"sine",.11,null,i*.1); }); }
+  };
+
+  /* ---------------- dom ---------------- */
+  var $ = function(id){ return document.getElementById(id); };
+  var app = $("app");
+  var screens = {title:$("screen-title"), play:$("screen-play"), result:$("screen-result")};
+  var card=$("card"), hero=$("hero"), heroGlyph=$("hero-glyph"), qKo=$("q-ko"), qEn=$("q-en"), qTag=$("q-tag"), evNo=$("ev-no");
+  var scoreEl=$("score"), qnumEl=$("qnum");
+  var fill=$("tfill"), timerBox=$("timer"), tnum=$("tnum");
+  var verdict=$("verdict"), verdictMain=$("verdict-main"), verdictSub=$("verdict-sub");
+  var streakEl=$("streak");
+  var btnO=$("btn-o"), btnX=$("btn-x");
+  var bubbleA=null, bubbleX=null;
+  var caption=$("caption");
+
+  function show(name){
+    Object.keys(screens).forEach(function(k){ screens[k].classList.toggle("on", k===name); });
+  }
+  function renderCast(agentMood, alexMood){
+    $("title-agent").innerHTML = agentSVG(agentMood, "T1");
+    $("title-alex").innerHTML  = alexSVG(alexMood, "T2");
+    $("play-agent").innerHTML  = agentSVG(agentMood, "P1");
+    $("play-alex").innerHTML   = alexSVG(alexMood, "P2");
+  }
+  renderCast("flat","smile");
+
+  /* ---------------- game state ---------------- */
+  var st = {i:0, score:0, streak:0, bestStreak:0, correct:0, wrong:[], locked:true, t0:0, raf:0, lastTick:11, running:false};
+  var paused = false, pauseT0 = 0;
+
+  function readNum(k){
+    try{ var v = parseInt(localStorage.getItem(k)||"0",10); return isNaN(v)?0:v; }catch(e){ return 0; }
+  }
+  function writeNum(k,v){ try{ localStorage.setItem(k, String(v)); }catch(e){} }
+
+  var bestScore = readNum("hd_best"), bestAcc = readNum("hd_best_acc");
+  function paintBest(){
+    $("best-score").textContent = bestScore ? bestScore.toLocaleString() : "0";
+    var lab = $("best-rank");
+    if(!bestScore){ lab.textContent = "아직 수사 기록 없음"; return; }
+    var acc = bestAcc/100;
+    lab.innerHTML = "최고 판정 <b style='color:var(--gold)'>"+rankOf(acc).name+"</b>";
+  }
+  paintBest();
+
+  function rankOf(acc){
+    if(acc >= 1)   return {name:"전설의 탐정", en:"Legendary Detective", cls:"gold"};
+    if(acc >= .85) return {name:"수석 탐정",   en:"Senior Detective",    cls:"gold"};
+    if(acc >= .6)  return {name:"견습 탐정",   en:"Rookie Detective",    cls:""};
+    if(acc >= .35) return {name:"참고인",      en:"Person of Interest",  cls:""};
+    return              {name:"용의자",        en:"Prime Suspect",       cls:""};
+  }
+  function badgeSVG(){
+    return '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">'+
+      '<path d="M12 2.4 L20 5.6 V12 C20 16.9 16.4 20.5 12 21.7 C7.6 20.5 4 16.9 4 12 V5.6 Z" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="1.7"/>'+
+      '<path d="M12 8.2 L13.55 11.35 L17 11.85 L14.5 14.3 L15.1 17.75 L12 16.12 L8.9 17.75 L9.5 14.3 L7 11.85 L10.45 11.35 Z" fill="currentColor"/>'+
+    '</svg>';
+  }
+  function lineOf(acc){
+    if(acc >= 1)   return "요원도 선글라스를 떨어뜨렸습니다. 만점 — 이건 진짜 실력입니다.";
+    if(acc >= .85) return "탐지기가 흔들리지 않았습니다. 정직한 한글 탐정입니다.";
+    if(acc >= .6)  return "수사 감각이 좋습니다. 함정 문제 몇 개만 더 넘으면 수석 탐정입니다.";
+    if(acc >= .35) return "진실과 거짓이 조금 헷갈리는군요. 오답 노트부터 다시 훑어 보세요.";
+    return "경보음이 멈추지 않습니다. 기초 단어부터 다시 수사해 봅시다.";
+  }
+
+  function startGame(){
+    st.i = startAt; st.score=0; st.streak=0; st.bestStreak=0; st.correct=0; st.wrong=[]; st.locked=true; st.running=true;
+    renderCast("flat","smile");
+    show("play");
+    S.start();
+    nextQuestion();
+  }
+
+  var startAt = 0;
+  try{
+    var p = new URLSearchParams(location.search);
+    var s = parseInt(p.get("start")||"0",10);
+    if(!isNaN(s) && s>0 && s<TOTAL) startAt = s;
+  }catch(e){}
+
+  function nextQuestion(){
+    if(st.i >= TOTAL){ finish(); return; }
+    var q = Q[st.i];
+    card.classList.remove("stamp-ok","stamp-no","shake");
+    verdict.classList.remove("show","ok","no");
+    btnO.disabled = false; btnX.disabled = false;
+    btnO.classList.remove("pick"); btnX.classList.remove("pick");
+
+    heroGlyph.textContent = q.h;
+    heroGlyph.classList.toggle("wide", q.h.length > 1 && q.h.length <= 3);
+    heroGlyph.classList.toggle("xwide", q.h.length > 3);
+    qKo.textContent = q.ko;
+    qEn.textContent = q.en;
+    qTag.textContent = q.tag;
+    evNo.textContent = ("0" + (st.i+1)).slice(-2);
+    qnumEl.textContent = ("0" + (st.i+1)).slice(-2);
+    card.dataset.answer = q.a ? "true" : "false";
+    scoreEl.textContent = st.score.toLocaleString();
+
+    st.locked = false;
+    st.t0 = performance.now();
+    st.lastTick = 11;
+    timerBox.classList.remove("hot");
+    fill.style.width = "100%";
+    tnum.textContent = "10.0";
+    cancelAnimationFrame(st.raf);
+    st.raf = requestAnimationFrame(loop);
+  }
+
+  function loop(){
+    if(st.locked || paused) return;
+    var el = performance.now() - st.t0;
+    var left = PER - el;
+    if(left < 0) left = 0;
+    fill.style.width = (left/PER*100).toFixed(2) + "%";
+    tnum.textContent = (left/1000).toFixed(1);
+    var sec = Math.ceil(left/1000);
+    var hot = left <= 3000;
+    timerBox.classList.toggle("hot", hot);
+    if(sec !== st.lastTick && sec <= 10 && sec >= 1){
+      st.lastTick = sec;
+      if(sec <= 3){ S.tick(true); } else { S.tick(false); }
+    }
+    if(left <= 0){ answer(null); return; }
+    st.raf = requestAnimationFrame(loop);
+  }
+
+  function popScore(text){
+    var el = document.createElement("div");
+    el.className = "pop";
+    el.textContent = text;
+    scoreEl.parentElement.appendChild(el);
+    setTimeout(function(){ el.remove(); }, 1000);
+  }
+  function sparks(color, n){
+    for(var k=0;k<(n||10);k++){
+      var s = document.createElement("div");
+      s.className = "spark";
+      s.style.background = color;
+      s.style.left = (40 + Math.random()*20) + "%";
+      s.style.top = (40 + Math.random()*16) + "%";
+      s.style.setProperty("--dx", (Math.random()*160-80).toFixed(0)+"px");
+      s.style.setProperty("--dy", (-40-Math.random()*80).toFixed(0)+"px");
+      s.style.animationDelay = (Math.random()*.12).toFixed(2)+"s";
+      card.appendChild(s);
+      (function(el){ setTimeout(function(){ el.remove(); }, 1000); })(s);
+    }
+  }
+
+  function answer(choice){
+    if(st.locked) return;
+    st.locked = true;
+    cancelAnimationFrame(st.raf);
+    var q = Q[st.i];
+    var left = Math.max(0, PER - (performance.now() - st.t0));
+    var ok = choice !== null && choice === q.a;
+    var timeout = choice === null;
+
+    btnO.disabled = true; btnX.disabled = true;
+    if(choice === true) btnO.classList.add("pick");
+    if(choice === false) btnX.classList.add("pick");
+
+    if(ok){
+      st.correct++;
+      st.streak++;
+      if(st.streak > st.bestStreak) st.bestStreak = st.streak;
+      var base = 100, timeB = Math.round(Math.min(left,PER)/PER*50), comboB = Math.min(st.streak-1,5)*25;
+      var gain = base + timeB + comboB;
+      st.score += gain;
+      scoreEl.textContent = st.score.toLocaleString();
+      card.classList.add("stamp-ok");
+      verdict.classList.add("show","ok");
+      verdictMain.textContent = "정답!";
+      verdictSub.textContent = (q.a ? "O 진실" : "X 거짓") + " · +" + gain;
+      S.ok();
+      if(st.streak >= 2){
+        streakEl.textContent = "연속 정답 x" + st.streak;
+        streakEl.classList.add("show");
+        if(st.streak >= 3){ S.combo(); sparks("#ffd77a", 14); } else { sparks("#7ee0ff", 8); }
+      }
+      renderCast(st.streak >= 3 ? "shock" : "flat", "cheer");
+      flashCaption("알렉스", st.streak >= 3 ? "진실! 연속 정답!" : "진실!");
+    }else{
+      st.streak = 0;
+      streakEl.classList.remove("show");
+      st.wrong.push({i: st.i, q: q, picked: choice});
+      card.classList.add("stamp-no","shake");
+      verdict.classList.add("show","no");
+      verdictMain.textContent = timeout ? "시간 초과!" : "오답";
+      verdictSub.textContent = "정답은 " + (q.a ? "O 진실" : "X 거짓") + "입니다";
+      S.no();
+      if(!timeout){ S.alarm(); app.classList.add("alarm"); setTimeout(function(){ app.classList.remove("alarm"); }, 1050); }
+      renderCast("suspicious", "worry");
+      flashCaption("요원", timeout ? "…시간이 다 됐군." : "…거짓말.");
+    }
+
+    setTimeout(function(){
+      st.i++;
+      if(st.i >= TOTAL){ finish(); } else { nextQuestion(); }
+    }, ok ? 760 : 1180);
+  }
+
+  function flashCaption(who, text){
+    caption.innerHTML = who + " <b>" + text + "</b>";
+    caption.classList.add("show");
+    clearTimeout(flashCaption.t);
+    flashCaption.t = setTimeout(function(){ caption.classList.remove("show"); }, 1300);
+  }
+
+  /* ---------------- result ---------------- */
+  function finish(){
+    st.running = false;
+    st.locked = true;
+    cancelAnimationFrame(st.raf);
+    verdict.classList.remove("show");
+    streakEl.classList.remove("show");
+    show("result");
+    S.finish();
+
+    var done = st.correct + st.wrong.length;
+    var acc = done ? st.correct/done : 0;
+    var r = rankOf(acc);
+    $("rank-name").textContent = r.name;
+    $("rank-en").textContent = r.en;
+    $("rank-badge").innerHTML = badgeSVG();
+    $("rank-box").className = "rank-box " + r.cls;
+    $("final-score").textContent = st.score.toLocaleString();
+    $("st-correct").textContent = st.correct + "/" + done;
+    $("st-streak").textContent = st.bestStreak;
+    $("st-acc").textContent = Math.round(acc*100) + "%";
+    $("verdict-line").textContent = lineOf(acc);
+    $("stamp").textContent = acc >= .6 ? "종결" : "재수사";
+    $("max-unit").textContent = "점 / 최고 " + (TOTAL * 275).toLocaleString() + "점";
+
+    var box = $("wrong-list");
+    box.innerHTML = "";
+    if(!st.wrong.length){
+      var d = document.createElement("div");
+      d.className = "none-wrong";
+      d.textContent = "오답 없음 — 모든 증거를 정확히 판정했습니다.";
+      box.appendChild(d);
+    }else{
+      st.wrong.forEach(function(w){
+        var row = document.createElement("div");
+        row.className = "wrongitem";
+        var mark = document.createElement("span");
+        mark.className = "ans-mark " + (w.q.a ? "o" : "x");
+        mark.textContent = w.q.a ? "O" : "X";
+        var lab = document.createElement("span");
+        lab.className = "ans-label"; lab.textContent = "정답";
+        var no = document.createElement("span");
+        no.className = "no"; no.textContent = ("0"+(w.i+1)).slice(-2);
+        var txt = document.createElement("span");
+        txt.className = "wtxt";
+        txt.textContent = w.q.en;
+        var en = document.createElement("em"); en.textContent = w.q.ko;
+        txt.appendChild(en);
+        row.appendChild(no); row.appendChild(lab); row.appendChild(mark); row.appendChild(txt);
+        box.appendChild(row);
+      });
+    }
+
+    // 기록 저장 (한 번 끝났을 때만)
+    var plays = readNum("hd_plays") + 1;
+    writeNum("hd_plays", plays);
+    if(st.score > bestScore){ bestScore = st.score; writeNum("hd_best", bestScore); }
+    if(Math.round(acc*100) > bestAcc){ bestAcc = Math.round(acc*100); writeNum("hd_best_acc", bestAcc); }
+    paintBest();
+  }
+
+  /* ---------------- input ---------------- */
+  function unlockAudio(){ if(unlocked) return; unlocked = true; ctx(); }
+  function onAns(val){ unlockAudio(); answer(val); }
+
+  $("btn-start").addEventListener("click", function(){ unlockAudio(); startGame(); });
+  btnO.addEventListener("click", function(){ onAns(true); });
+  btnX.addEventListener("click", function(){ onAns(false); });
+  $("btn-again").addEventListener("click", function(){ unlockAudio(); startGame(); });
+
+  document.addEventListener("keydown", function(e){
+    if(!screens.play.classList.contains("on") || st.locked) return;
+    var k = e.key.toLowerCase();
+    if(k === "o" || k === "1" || k === "arrowleft"){ onAns(true); }
+    if(k === "x" || k === "2" || k === "arrowright"){ onAns(false); }
+  });
+
+  $("btn-sound").addEventListener("click", function(){
+    soundOn = !soundOn;
+    try{ localStorage.setItem("hd_sound", soundOn ? "1" : "0"); }catch(e){}
+    $("snd-label").textContent = soundOn ? "소리 켜짐" : "소리 꺼짐";
+    $("snd-wave").style.opacity = soundOn ? "1" : ".15";
+    $("snd-wave2").style.opacity = soundOn ? "1" : ".15";
+    if(soundOn){ unlockAudio(); S.ok(); }
+  });
+  $("snd-label").textContent = soundOn ? "소리 켜짐" : "소리 꺼짐";
+  if(!soundOn){ $("snd-wave").style.opacity = ".15"; $("snd-wave2").style.opacity = ".15"; }
+
+  /* 나가기 / 일시정지 */
+  var confirmBox = $("confirm");
+  function pauseGame(){
+    if(paused || st.locked || !screens.play.classList.contains("on")) return false;
+    paused = true; pauseT0 = performance.now(); cancelAnimationFrame(st.raf); return true;
+  }
+  function resumeGame(){
+    if(!paused) return;
+    paused = false; st.t0 += performance.now() - pauseT0;
+    if(!st.locked && screens.play.classList.contains("on")) st.raf = requestAnimationFrame(loop);
+  }
+  $("btn-quit").addEventListener("click", function(){
+    if(pauseGame()){ confirmBox.classList.add("on"); }
+  });
+  $("c-cont").addEventListener("click", function(){
+    confirmBox.classList.remove("on");
+    resumeGame();
+  });
+  $("c-quit").addEventListener("click", function(){
+    confirmBox.classList.remove("on");
+    paused = false;
+    cancelAnimationFrame(st.raf);
+    st.locked = true; st.running = false;
+    verdict.classList.remove("show");
+    streakEl.classList.remove("show");
+    renderCast("flat","smile");
+    paintBest();
+    show("title");
+  });
+
+  // 자동 테스트/녹화용 최소 훅
+  window.__hd = {
+    start: startGame,
+    answer: function(v){ onAns(!!v); },
+    q: function(){ return {index: st.i, score: st.score, streak: st.streak, locked: st.locked, item: Q[st.i]}; },
+    total: TOTAL,
+    all: function(){ return Q; }
+  };
+
+  if(startAt > 0){ /* ?start=N 은 테스트용 시작 위치 */ }
+})();
+</script>
+</body>
+</html>

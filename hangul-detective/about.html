@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한글 탐정 게임 소개 · 게임 방법 · 30단어 퀴즈 가이드</title>
+<meta name="description" content="한글 탐정은 10초 안에 한글 단어의 뜻이 진실인지 거짓인지 판정하는 무료 웹 단어 퀴즈 게임입니다. 게임 방법, 점수 계산, 탐정 등급, 30개 단어 목록과 학습 팁, 자주 묻는 질문을 정리했습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://gjdbwls8466-beep.github.io/hangul-detective/about.html">
+<meta name="theme-color" content="#080c15">
+<meta name="google-adsense-account" content="ca-pub-5643960848160168">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="한글 탐정">
+<meta property="og:title" content="한글 탐정 게임 소개 · 게임 방법 · 30단어 퀴즈 가이드">
+<meta property="og:description" content="10초 O/X 한글 단어 퀴즈의 규칙, 점수와 등급, 30개 단어 목록과 학습 팁을 정리한 안내 페이지.">
+<meta property="og:url" content="https://gjdbwls8466-beep.github.io/hangul-detective/about.html">
+<meta property="og:image" content="https://gjdbwls8466-beep.github.io/hangul-detective/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5643960848160168" crossorigin="anonymous"></script>
+<style>
+  :root{
+    --ink:#070b13; --ink2:#0d1626; --night:#0a1120;
+    --warm:#f7b73c; --warm-deep:#e08b12; --gold:#ffd77a;
+    --cream:#f6eeda; --cream-dim:rgba(246,238,218,.76); --cream-faint:rgba(246,238,218,.5);
+    --line:rgba(150,180,230,.16);
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+    --display:'Jua', 'Pretendard', -apple-system, system-ui, sans-serif;
+    --mono:'JetBrains Mono', ui-monospace, Menlo, monospace;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--cream); font-family:var(--sans); line-height:1.8;
+    background:radial-gradient(120% 60% at 50% -8%, #16233f 0%, #0b1224 46%, var(--ink) 100%), var(--ink);
+    background-attachment:fixed; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:100%;max-width:780px;margin:0 auto;padding:0 20px}
+  .site-head{padding:22px 0 0}
+  .head-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+  .brand{display:flex;flex-direction:column;gap:2px}
+  .brand-kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--warm);font-weight:800}
+  .brand-name{font-family:var(--display);font-size:20px;color:#fff8ea}
+  .head-note{margin-left:auto;font-size:12px;color:var(--cream-faint)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+  .chips a{font-size:12.5px;font-weight:700;color:var(--cream-dim);padding:7px 13px;border-radius:999px;
+    background:rgba(246,238,218,.05);border:1px solid var(--line)}
+  .chips a:hover{color:#2a1a00;background:linear-gradient(180deg,var(--gold),var(--warm-deep));border-color:transparent}
+  main{padding:34px 0 10px}
+  h1{font-family:var(--display);font-weight:400;font-size:clamp(26px,4.4vw,38px);line-height:1.32;margin:14px 0 0;color:#fff8ea}
+  h1 em{font-style:normal;color:var(--gold)}
+  .lead{margin:16px 0 0;font-size:15.5px;color:var(--cream-dim)}
+  h2{font-family:var(--display);font-weight:400;font-size:clamp(20px,2.6vw,25px);margin:42px 0 0;color:#fff8ea}
+  h2 .n{font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--warm);display:block;margin-bottom:4px}
+  h3{font-family:var(--display);font-weight:400;font-size:18px;margin:26px 0 0;color:#fff8ea}
+  p{margin:12px 0 0;font-size:14.6px;color:var(--cream-dim)}
+  ul,ol{margin:12px 0 0;padding-left:20px}
+  li{font-size:14.6px;color:var(--cream-dim);margin:6px 0}
+  li::marker{color:var(--warm)}
+  strong{color:#fff8ea;font-weight:800}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;
+    font-family:var(--display);font-size:15px;background:linear-gradient(180deg,var(--gold),var(--warm-deep));
+    color:#2a1a00;box-shadow:0 10px 24px -14px rgba(224,139,18,.9)}
+  .btn.ghost{background:rgba(246,238,218,.06);color:var(--cream);border:1px solid var(--line);box-shadow:none}
+  .card{margin-top:26px;padding:20px 22px;border-radius:18px;
+    background:linear-gradient(180deg,rgba(22,36,61,.72),rgba(13,22,38,.55));border:1px solid var(--line)}
+  .card h3{margin-top:0}
+  .qa{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .qa:first-of-type{border-top:0;padding-top:0;margin-top:14px}
+  .qa .q{font-family:var(--sans);font-weight:800;font-size:14.8px;color:#fff8ea;margin:0}
+  .qa .a{margin:6px 0 0;font-size:14.4px;color:var(--cream-dim)}
+  .en{margin-top:14px;font-size:13.4px;line-height:1.85;color:var(--cream-faint)}
+  table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+  caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--cream-faint);padding-bottom:8px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--warm);font-weight:800}
+  td{color:var(--cream-dim)}
+  td.w{font-family:var(--display);font-size:16px;color:#fff8ea;white-space:nowrap}
+  td.r{font-family:var(--mono);font-size:12px;color:var(--cream-faint);white-space:nowrap}
+  .tablewrap{overflow-x:auto}
+  .rank-list{list-style:none;padding:0;margin:14px 0 0}
+  .rank-list li{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.4px}
+  .rank-list b{min-width:104px;color:#fff8ea;font-family:var(--display);font-size:15.5px;font-weight:400}
+  .rank-list span{color:var(--cream-dim)}
+  .site-foot{margin-top:48px;padding:26px 0 40px;border-top:1px solid var(--line)}
+  .foot-nav{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12.5px;color:var(--cream-dim)}
+  .foot-nav a:hover{color:var(--gold)}
+  .foot-nav .sep{color:var(--cream-faint);opacity:.6}
+  .copy{margin:14px 0 0;font-size:11.5px;color:var(--cream-faint)}
+  @media (max-width:520px){
+    .head-note{display:none}
+    .rank-list b{min-width:88px;font-size:14.6px}
+    table{font-size:13.4px}
+    th,td{padding:8px 6px}
+    th:nth-child(4),td:nth-child(4){display:none}
+    td.w{font-size:15.5px}
+    td.r{font-size:11.5px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="head-in">
+      <a class="brand" href="/">
+        <span class="brand-kicker">Hangul Detective</span>
+        <span class="brand-name">한글 탐정</span>
+      </a>
+      <span class="head-note">설치·로그인 없이 무료</span>
+    </div>
+    <nav class="chips" aria-label="바로가기">
+      <a href="./">🔍 게임 플레이</a>
+      <a href="/">홈</a>
+      <a href="/delivery-wings/">배달 날개 2.0</a>
+      <a href="/rainy-night-puppy/">1화 우산 산책</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>10초 안에 판정하라,<br><em>한글 단어</em>의 진실과 거짓</h1>
+    <p class="lead">
+      「한글 탐정」은 화면에 나오는 한글 단어 하나를 두고, 그 뜻이 맞는지 틀린지를 O와 X로 가려내는
+      짧은 웹 단어 퀴즈 게임입니다. 문제마다 주어지는 시간은 딱 10초. 사전을 펼칠 틈도 없이
+      ‘물 = water’, ‘고양이 = dog’ 같은 문장을 읽고 곧바로 판정해야 합니다.
+      설치도, 회원가입도, 결제도 없이 링크만 열면 30문제 수사가 시작됩니다.
+    </p>
+    <div class="cta-row">
+      <a class="btn" href="./">수사 시작하기 🔍</a>
+      <a class="btn ghost" href="/">다른 게임 보기</a>
+    </div>
+
+    <h2><span class="n">The story</span>왜 ‘한글 탐정’인가</h2>
+    <p>
+      게임에는 두 사람이 등장합니다. 선글라스를 쓴 <strong>거짓말 탐지기 요원</strong>과,
+      호기심 많은 <strong>알렉스</strong>입니다. 요원은 아무 표정 없이 증거 카드를 넘기고,
+      알렉스는 정답을 맞힐 때마다 환하게 웃습니다. 틀리면 요원의 안경이 흔들리고 화면에 붉은 경보가 번집니다.
+    </p>
+    <p>
+      이름은 ‘탐정’이지만 실제로 하는 일은 아주 단순합니다. 한글 단어 하나와 그 영어 뜻을 나란히 놓고,
+      둘이 짝이 맞는지 판단하는 것. 맞으면 <strong>O(진실)</strong>, 틀리면 <strong>X(거짓)</strong>입니다.
+      한글을 배우는 사람에게는 가장 기본적인 단어 확인 퀴즈가 되고, 한글을 이미 아는 사람에게는
+      10초라는 제한 시간이 만드는 긴장감이 재미가 됩니다.
+    </p>
+
+    <h2><span class="n">How to play</span>게임 방법</h2>
+    <ul>
+      <li><strong>수사 시작을 누르면 바로 1번 문제.</strong> 카드 위쪽에 한글 단어가 크게, 아래에는 그 단어의 뜻을 영어로 옮긴 문장이 나옵니다.</li>
+      <li><strong>10초 안에 O 또는 X.</strong> 화면 아래의 <strong>O 진실</strong> / <strong>X 거짓</strong> 버튼을 누르면 됩니다. PC에서는 키보드의 <strong>O·1·←</strong>가 진실, <strong>X·2·→</strong>가 거짓입니다.</li>
+      <li><strong>시간이 다 되면 자동으로 오답.</strong> 남은 시간이 3초 아래로 떨어지면 타이머가 붉게 변하고 초읽기 소리가 더 높고 급하게 바뀝니다.</li>
+      <li><strong>30문제를 끝까지.</strong> 중간에 그만두면 이번 점수는 기록되지 않습니다. 나가기(✕)를 누르면 확인 창이 뜨고, ‘계속 수사’로 돌아올 수 있습니다.</li>
+      <li><strong>끝나면 수사 종결 보고서.</strong> 정답 수, 최고 연속 정답, 정확도와 함께 탐정 등급이 나오고, 틀린 문제는 <strong>오답 노트</strong>에 정답과 함께 다시 정리됩니다.</li>
+    </ul>
+
+    <h2><span class="n">Score</span>점수는 이렇게 쌓입니다</h2>
+    <p>
+      한 문제를 맞히면 <strong>기본 100점</strong>에 두 가지 보너스가 더해집니다.
+      빨리 판정할수록 시간 보너스가 커지고(최대 50점), 연속으로 맞히면 콤보 보너스가 붙습니다(연속 1회당 25점, 최대 5회까지).
+      그래서 한 문제에서 얻을 수 있는 최대 점수는 <strong>275점</strong>, 30문제를 모두 빠르게 맞히면 <strong>8,250점</strong>이 만점입니다.
+    </p>
+    <p>
+      등급은 정확도로 정해집니다. 100%는 전설의 탐정, 85% 이상은 수석 탐정, 60% 이상은 견습 탐정,
+      35% 이상은 참고인, 그 아래는 용의자입니다. 최고 점수와 최고 등급은 <strong>지금 쓰는 브라우저에만</strong> 저장되며
+      서버로 보내지 않습니다. 브라우저 기록을 지우면 함께 사라집니다.
+    </p>
+    <ul class="rank-list">
+      <li><b>전설의 탐정</b><span>정확도 100% — 30문제를 한 번도 틀리지 않음</span></li>
+      <li><b>수석 탐정</b><span>정확도 85% 이상 — 함정 두세 개만 넘으면 도달</span></li>
+      <li><b>견습 탐정</b><span>정확도 60% 이상 — 기본 단어는 확실히 아는 수준</span></li>
+      <li><b>참고인</b><span>정확도 35% 이상 — 진실과 거짓이 조금 헷갈리는 단계</span></li>
+      <li><b>용의자</b><span>정확도 35% 미만 — 기초 단어부터 다시 수사</span></li>
+    </ul>
+
+    <h2><span class="n">Word list</span>30개 단어 가이드</h2>
+    <p>
+      게임에 나오는 단어는 모두 일상에서 가장 자주 쓰는 기초 한글 30개입니다.
+      아래 표는 각 단어의 <strong>바른 뜻</strong>을 정리한 것입니다. 게임 속 문장 가운데 8개는
+      일부러 엉뚱한 뜻으로 바뀌어 있으니, 표와 기억을 잘 대조해 보세요.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <caption>한글 탐정 수록 단어 30 · 발음과 뜻</caption>
+        <thead>
+          <tr><th>단어</th><th>발음</th><th>뜻</th><th>갈래</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="w">나</td><td class="r">na</td><td>I / me — 나 자신</td><td>사람</td></tr>
+          <tr><td class="w">물</td><td class="r">mul</td><td>water</td><td>자연</td></tr>
+          <tr><td class="w">불</td><td class="r">bul</td><td>fire</td><td>자연</td></tr>
+          <tr><td class="w">우유</td><td class="r">uyu</td><td>milk</td><td>음식</td></tr>
+          <tr><td class="w">개</td><td class="r">gae</td><td>dog</td><td>동물</td></tr>
+          <tr><td class="w">고양이</td><td class="r">goyangi</td><td>cat</td><td>동물</td></tr>
+          <tr><td class="w">집</td><td class="r">jip</td><td>house / home</td><td>생활</td></tr>
+          <tr><td class="w">책</td><td class="r">chaek</td><td>book</td><td>생활</td></tr>
+          <tr><td class="w">피자</td><td class="r">pija</td><td>pizza</td><td>음식</td></tr>
+          <tr><td class="w">치즈</td><td class="r">chijeu</td><td>cheese</td><td>음식</td></tr>
+          <tr><td class="w">김치</td><td class="r">kimchi</td><td>kimchi — 절인 배추 반찬</td><td>음식</td></tr>
+          <tr><td class="w">밥</td><td class="r">bap</td><td>cooked rice / a meal</td><td>음식</td></tr>
+          <tr><td class="w">엄마</td><td class="r">eomma</td><td>mother / mom</td><td>가족</td></tr>
+          <tr><td class="w">아빠</td><td class="r">appa</td><td>father / dad</td><td>가족</td></tr>
+          <tr><td class="w">손</td><td class="r">son</td><td>hand</td><td>몸</td></tr>
+          <tr><td class="w">눈</td><td class="r">nun</td><td>eye / snow</td><td>몸·자연</td></tr>
+          <tr><td class="w">하늘</td><td class="r">haneul</td><td>sky</td><td>자연</td></tr>
+          <tr><td class="w">별</td><td class="r">byeol</td><td>star</td><td>자연</td></tr>
+          <tr><td class="w">달</td><td class="r">dal</td><td>moon</td><td>자연</td></tr>
+          <tr><td class="w">나무</td><td class="r">namu</td><td>tree</td><td>자연</td></tr>
+          <tr><td class="w">꽃</td><td class="r">kkot</td><td>flower</td><td>자연</td></tr>
+          <tr><td class="w">사과</td><td class="r">sagwa</td><td>apple</td><td>음식</td></tr>
+          <tr><td class="w">친구</td><td class="r">chingu</td><td>friend</td><td>사람</td></tr>
+          <tr><td class="w">사랑</td><td class="r">sarang</td><td>love</td><td>마음</td></tr>
+          <tr><td class="w">안녕</td><td class="r">annyeong</td><td>hello / hi</td><td>인사</td></tr>
+          <tr><td class="w">감사합니다</td><td class="r">gamsahamnida</td><td>thank you</td><td>인사</td></tr>
+          <tr><td class="w">차</td><td class="r">cha</td><td>car / tea</td><td>생활</td></tr>
+          <tr><td class="w">버스</td><td class="r">beoseu</td><td>bus</td><td>생활</td></tr>
+          <tr><td class="w">바다</td><td class="r">bada</td><td>sea / ocean</td><td>자연</td></tr>
+          <tr><td class="w">산</td><td class="r">san</td><td>mountain</td><td>자연</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>함정을 피하는 세 가지 요령</h3>
+    <ol>
+      <li><strong>같은 갈래끼리 바꿔치기합니다.</strong> 고양이를 dog로, 밥을 bread로, 버스를 train으로 바꾸는 식입니다. 뜻이 아예 다른 단어가 아니라 같은 갈래의 이웃 단어가 들어오기 때문에 순간적으로 맞다고 느껴집니다.</li>
+      <li><strong>가족·몸 이름이 자주 뒤집힙니다.</strong> 엄마와 아빠, 손과 발처럼 짝을 이루는 단어가 서로 자리를 바꾸는 경우가 많습니다. 카드의 첫 글자를 소리 내어 확인하면 걸러집니다.</li>
+      <li><strong>한 단어에 뜻이 둘인 경우를 조심하세요.</strong> 눈(eye·snow), 차(car·tea), 나(I·me)처럼 두 가지 뜻이 모두 맞는 단어는 ‘또는’으로 이어져 나옵니다. 이때는 억지로 X를 고르지 말고 문장 전체를 읽는 편이 안전합니다.</li>
+    </ol>
+    <p class="en">
+      Hangul Detective is a 10-second true-or-false quiz about basic Korean words. Each card shows one word and an English
+      meaning; tap O if the meaning is right, X if it is not. You have 30 questions and 10 seconds each — correct answers earn
+      100 points plus a speed bonus (up to 50) and a streak bonus (25 per streak, up to 5). Accuracy decides your rank, from
+      Prime Suspect to Legendary Detective. No install, no sign-up, no payment; your best score stays in your own browser.
+    </p>
+
+    <div class="card">
+      <h3>자주 묻는 질문</h3>
+
+      <div class="qa">
+        <p class="q">설치나 회원가입이 필요한가요?</p>
+        <p class="a">아니요. 링크를 열면 바로 시작합니다. 결제나 로그인도 없습니다.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">한글을 잘 모르는데 할 수 있나요?</p>
+        <p class="a">할 수 있습니다. 나오는 단어는 모두 가장 기초적인 30개이고, 카드마다 영어 뜻이 함께 적혀 있어 뜻을 몰라도 읽고 판단할 수 있습니다. 틀린 문제는 결과 화면의 오답 노트에서 정답과 함께 다시 볼 수 있어 복습용으로도 쓸 만합니다.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">휴대폰에서도 되나요?</p>
+        <p class="a">됩니다. 세로 화면에 맞춰 만든 게임이라 스마트폰 한 손 조작이 편합니다. PC에서는 키보드 O·X 키로도 답할 수 있습니다.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">소리는 어떻게 끄나요?</p>
+        <p class="a">시작 화면의 <strong>소리 켜짐</strong> 버튼을 누르면 효과음이 꺼집니다. 설정은 브라우저에 기억됩니다.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">점수가 서버에 저장되나요?</p>
+        <p class="a">아니요. 최고 점수와 최고 등급은 지금 쓰는 브라우저의 저장 공간에만 남습니다. 브라우저 기록을 지우면 기록도 사라집니다.</p>
+      </div>
+
+      <div class="qa">
+        <p class="q">광고와 개인정보는 어떻게 처리되나요?</p>
+        <p class="a">이 사이트는 구글 애드센스를 통해 광고를 표시하며, 광고 제공 과정에서 쿠키가 사용될 수 있습니다. 게임 자체는 이름·전화번호 같은 개인정보를 받지 않습니다. 자세한 내용은 <a href="/rainy-night-puppy/privacy.html" style="color:var(--gold);font-weight:700">개인정보처리방침</a>을 참고해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn" href="./">지금 수사 시작하기 🔍</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <nav class="foot-nav" aria-label="페이지 이동">
+      <a href="./">한글 탐정 게임</a><span class="sep">·</span>
+      <a href="./about.html">게임 소개</a><span class="sep">·</span>
+      <a href="/">홈</a><span class="sep">·</span>
+      <a href="/delivery-wings/">배달 날개 2.0</a><span class="sep">·</span>
+      <a href="/rainy-night-puppy/">1화 우산 산책</a><span class="sep">·</span>
+      <a href="/rainy-night-puppy/jump.html">2화 톡톡 점프</a><span class="sep">·</span>
+      <a href="/rainy-night-puppy/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="copy">© 2026 한글 탐정 · All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
