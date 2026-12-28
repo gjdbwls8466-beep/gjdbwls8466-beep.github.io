@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>배달 날개 2.0 완벽 공략 — 난이도 3단계·점수 계산·완벽 착지 팁</title>
+<meta name="description" content="배달 날개 2.0의 실제 게임 코드 수치로 난이도 3단계(속도·게이지 소모·먹구름), 아이템 점수표, 게이지 소모·회복 공식, 완벽 착지(+50)와 연속 배달 보너스 전략, 동네·배경 9종, 자주 하는 실수와 FAQ를 정리한 공략입니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://gjdbwls8466-beep.github.io/delivery-wings/guide.html">
+<meta name="theme-color" content="#2b1d3d">
+<meta name="google-adsense-account" content="ca-pub-5643960848160168">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="파랑새야">
+<meta property="og:title" content="배달 날개 2.0 완벽 공략 — 난이도 3단계·점수 계산·완벽 착지 팁">
+<meta property="og:description" content="실제 게임 코드 수치로 정리한 배달 날개 2.0 공략. 난이도 3단계, 아이템 점수, 게이지 공식, 완벽 착지(+50)와 연속 배달 보너스 전략.">
+<meta property="og:url" content="https://gjdbwls8466-beep.github.io/delivery-wings/guide.html">
+<meta property="og:image" content="https://gjdbwls8466-beep.github.io/delivery-wings/poster.webp">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5643960848160168" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://gjdbwls8466-beep.github.io/delivery-wings/guide.html#article",
+      "headline": "배달 날개 2.0 완벽 공략 — 난이도 3단계·점수 계산·완벽 착지 팁",
+      "description": "배달 날개 2.0의 실제 게임 코드 수치로 난이도 3단계(속도·게이지 소모·먹구름), 아이템 점수표, 게이지 소모·회복 공식, 완벽 착지(+50)와 연속 배달 보너스 전략, 동네·배경 9종, 자주 하는 실수와 FAQ를 정리한 공략입니다.",
+      "image": "https://gjdbwls8466-beep.github.io/delivery-wings/poster.webp",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "ko-KR",
+      "author": { "@type": "Organization", "name": "파랑새야", "alternateName": "Parangsaeya", "url": "https://gjdbwls8466-beep.github.io/" },
+      "publisher": { "@type": "Organization", "name": "파랑새야", "alternateName": "Parangsaeya", "url": "https://gjdbwls8466-beep.github.io/" },
+      "mainEntityOfPage": "https://gjdbwls8466-beep.github.io/delivery-wings/guide.html",
+      "isPartOf": { "@type": "WebSite", "name": "파랑새야", "url": "https://gjdbwls8466-beep.github.io/" },
+      "about": { "@type": "VideoGame", "name": "배달 날개 2.0", "url": "https://gjdbwls8466-beep.github.io/delivery-wings/" },
+      "articleSection": "공략"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://gjdbwls8466-beep.github.io/delivery-wings/guide.html#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "완벽 착지의 정확한 기준은 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "발판 중앙에서 좌우 20px 안쪽(20px 미만)으로 내려앉으면 +50점입니다." } },
+        { "@type": "Question", "name": "연속 배달 보너스는 얼마까지 받을 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "배달마다 +10점씩 커져 1번째 +10, 10번째부터 최대 +100이 붙습니다. 추락하면 0으로 돌아갑니다." } },
+        { "@type": "Question", "name": "날개 게이지가 0이 되면 어떻게 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "날개가 꺼지고 그대로 추락합니다. 다음 배달을 시작하면 100%로 다시 채워집니다." } },
+        { "@type": "Question", "name": "난이도 3단계는 어떻게 다른가요?", "acceptedAnswer": { "@type": "Answer", "text": "쉬움은 속도 0.82배·소모 0.78배, 보통은 1배, 어려움은 속도 1.35배·소모 1.42배에 1단계부터 먹구름이 나오고 간격이 18% 좁습니다." } },
+        { "@type": "Question", "name": "기록과 업적은 어디에 저장되나요?", "acceptedAnswer": { "@type": "Answer", "text": "최고 점수와 업적은 브라우저 저장 공간(localStorage)에만 남으며 서버로 보내지 않습니다. 업적은 첫 배달·5연속·10연속·25연속·아이템 10개·완벽 착지 여섯 가지입니다." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --night:#070c16; --night-2:#101a33; --warm:#ffc45e; --warm-deep:#f0a324; --gold:#f8ce54;
+    --cream:#fdf3e2; --cream-dim:rgba(253,243,226,.75); --cream-faint:rgba(253,243,226,.5);
+    --line:rgba(253,243,226,.12);
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+    --display:'Jua', 'Pretendard', -apple-system, system-ui, sans-serif;
+    --mono:'JetBrains Mono', ui-monospace, Menlo, monospace;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--cream); font-family:var(--sans); line-height:1.8;
+    background:radial-gradient(120% 60% at 50% -8%, #221a3d 0%, #0d1224 46%, var(--night) 100%), var(--night);
+    background-attachment:fixed; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:100%;max-width:780px;margin:0 auto;padding:0 20px}
+  .site-head{padding:22px 0 0}
+  .head-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+  .brand{display:flex;flex-direction:column;gap:2px}
+  .brand-kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--warm);font-weight:800}
+  .brand-name{font-family:var(--display);font-size:20px;color:#fff8ea}
+  .head-note{margin-left:auto;font-size:12px;color:var(--cream-faint)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+  .chips a{font-size:12.5px;font-weight:700;color:var(--cream-dim);padding:7px 13px;border-radius:999px;
+    background:rgba(253,243,226,.05);border:1px solid var(--line)}
+  .chips a:hover{color:#1d1300;background:linear-gradient(180deg,var(--gold),var(--warm-deep));border-color:transparent}
+  main{padding:34px 0 10px}
+  h1{font-family:var(--display);font-weight:400;font-size:clamp(26px,4.4vw,38px);line-height:1.32;margin:14px 0 0;color:#fff8ea}
+  h1 em{font-style:normal;color:var(--gold)}
+  .lead{margin:16px 0 0;font-size:15.5px;color:var(--cream-dim)}
+  h2{font-family:var(--display);font-weight:400;font-size:clamp(20px,2.6vw,25px);margin:40px 0 0;color:#fff8ea}
+  h2 .n{font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--warm);display:block;margin-bottom:4px}
+  h3{font-family:var(--display);font-weight:400;font-size:17px;margin:24px 0 0;color:#fff8ea}
+  p{margin:12px 0 0;font-size:14.6px;color:var(--cream-dim)}
+  ul,ol{margin:12px 0 0;padding-left:20px}
+  li{font-size:14.6px;color:var(--cream-dim);margin:6px 0}
+  li::marker{color:var(--warm)}
+  strong{color:#fff8ea;font-weight:800}
+  a.inline{color:var(--gold);font-weight:700;border-bottom:1px solid rgba(248,206,84,.35)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;
+    font-family:var(--display);font-size:15px;background:linear-gradient(180deg,var(--gold),var(--warm-deep));
+    color:#2a1a00;box-shadow:0 10px 24px -14px rgba(240,163,36,.9)}
+  .btn.ghost{background:rgba(253,243,226,.06);color:var(--cream);border:1px solid var(--line);box-shadow:none}
+  .card{margin-top:26px;padding:20px 22px;border-radius:18px;
+    background:linear-gradient(180deg,rgba(27,39,72,.7),rgba(16,26,51,.55));border:1px solid var(--line)}
+  .card h3{margin-top:0}
+  .table-wrap{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:14px;background:rgba(253,243,226,.03)}
+  table{width:100%;border-collapse:collapse;font-size:13.6px;min-width:480px}
+  caption{caption-side:top;text-align:left;padding:12px 14px 0;font-size:12px;color:var(--cream-faint)}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;color:var(--cream-dim);line-height:1.65}
+  th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--warm);font-weight:800;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td:first-child{color:#fff8ea;font-weight:700;white-space:nowrap}
+  .updates{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+  .updates li{display:grid;grid-template-columns:98px minmax(0,1fr);gap:12px;padding:12px 14px;margin:0;border-radius:14px;
+    background:rgba(253,243,226,.04);border:1px solid var(--line);font-size:13.8px;line-height:1.7}
+  .updates time{font-family:var(--mono);font-size:12px;color:var(--warm);font-weight:700;padding-top:2px}
+  .qa{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .qa:first-of-type{border-top:0;padding-top:0;margin-top:14px}
+  .qa .q{font-family:var(--sans);font-weight:800;font-size:14.8px;color:#fff8ea;margin:0}
+  .qa .a{margin:6px 0 0;font-size:14.4px;color:var(--cream-dim)}
+  .en{margin-top:14px;font-size:13.4px;line-height:1.85;color:var(--cream-faint)}
+  .updated{margin-top:26px;font-size:12px;color:var(--cream-faint)}
+  .site-foot{margin-top:48px;padding:26px 0 40px;border-top:1px solid var(--line)}
+  .foot-nav{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12.5px;color:var(--cream-dim)}
+  .foot-nav a:hover{color:var(--gold)}
+  .foot-nav .sep{color:var(--cream-faint);opacity:.6}
+  .copy{margin:14px 0 0;font-size:11.5px;color:var(--cream-faint)}
+  @media (max-width:560px){
+    .head-note{display:none}
+    .updates li{grid-template-columns:1fr;gap:2px}
+  }
+</style>
+<style>
+  .chips a[aria-current="page"]{color:#1d1300;background:linear-gradient(180deg,var(--gold),var(--warm-deep));border-color:transparent}
+  .meta-line{margin:14px 0 0;font-size:12px;color:var(--cream-faint)}
+  .meta-line time{font-family:var(--mono);font-weight:700;color:var(--warm)}
+  .meta-line .dot{opacity:.45;padding:0 4px}
+  .card h3{margin-top:0}
+  .table-wrap td:nth-child(2){white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="head-in">
+      <a class="brand" href="/">
+        <span class="brand-kicker">Delivery Wings 2.0 · Parangsaeya</span>
+        <span class="brand-name">배달 날개 2.0</span>
+      </a>
+      <span class="head-note">설치·로그인 없이 무료</span>
+    </div>
+    <nav class="chips" aria-label="바로가기">
+      <a href="./">🪶 게임 플레이</a>
+      <a href="about.html">📖 게임 소개</a>
+      <a href="guide.html" aria-current="page">🎯 완벽 공략</a>
+      <a href="/">홈</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/rainy-night-puppy/">1화 우산 산책</a>
+      <a href="/rainy-night-puppy/jump.html">2화 톡톡 점프</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <p class="meta-line">공략 <span class="dot">·</span> 발행 <time datetime="2026-12-28">2026-12-28</time> <span class="dot">·</span> 게임 코드 실측 기준 <span class="dot">·</span> 읽는 시간 약 7분</p>
+    <h1>배달 날개 2.0 <em>완벽 공략</em><br>난이도 3단계 · 점수 계산 · 완벽 착지 팁</h1>
+    <p class="lead">
+      「배달 날개 2.0」은 탭 한 번으로 날갯짓하며 옥상과 옥상 사이를 건너는 코믹 아케이드입니다.
+      점수는 규칙에서 나옵니다. 이 글은 지금 배포된 게임 코드에서 확인한 실제 수치만으로
+      난이도 3단계의 차이, 아이템 점수와 게이지 공식, 완벽 착지(+50)와 연속 배달 보너스 전략,
+      동네·배경 9종을 정리했습니다.
+    </p>
+    <div class="cta-row">
+      <a class="btn" href="./">지금 배달 나가기 🍗</a>
+      <a class="btn ghost" href="about.html">게임 소개 보기</a>
+    </div>
+
+    <h2><span class="n">Basics</span>한눈에 보는 기본 규칙</h2>
+    <ul>
+      <li><strong>탭 = 날갯짓.</strong> 화면 아무 곳이나 누르거나(PC는 Space) 날개를 칩니다. 날개는 배달 중에만 켜지고 게이지가 0이 되면 꺼지며 추락합니다.</li>
+      <li><strong>배달 완료 +100.</strong> 옥상 왼쪽 끝에 닿는 순간 점선과 같거나 높은 곳에 있으면 배달 완료와 함께 날개가 사라집니다. 그 뒤 발판에 내려앉아야 착지이고, 점선보다 낮으면 옥상에 박아 추락합니다.</li>
+      <li><strong>게이지는 단계마다 100%로 충전.</strong> 22% 아래로 내려가면 화면 테두리가 붉게 깜빡이고 경고음이 0.9초마다 울립니다.</li>
+    </ul>
+
+    <h2><span class="n">Difficulty</span>난이도 3단계 차이</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>난이도별 속도·게이지 소모 배율과 장애물 배치 — 게임 코드 기준</caption>
+        <thead><tr><th>난이도</th><th>속도</th><th>게이지 소모</th><th>장애물</th></tr></thead>
+        <tbody>
+          <tr><td>쉬움</td><td>×0.82</td><td>×0.78</td><td>1단계 없음 · 2단계 먹구름 2개 · 3단계부터 4~8개</td></tr>
+          <tr><td>보통</td><td>×1.00</td><td>×1.00</td><td>1단계 없음 · 2단계 먹구름 2개 · 3단계부터 4~8개</td></tr>
+          <tr><td>어려움</td><td>×1.35</td><td>×1.42</td><td>1단계부터 먹구름 2개 · 간격 ×0.82(약 18% 좁음) · 3단계부터 4~8개</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      쉬움과 보통은 1단계에 장애물이 없어 연습 구간 역할을 합니다. 2단계에는 먹구름 2개가 나오고,
+      3단계부터는 굴뚝(가로 36~48px)·안테나(폭 11px)·먹구름(반지름 28~36px)이 섞여 4개에서 시작해
+      단계마다 5·6·7·8개로 늘어납니다. 장애물은 구간 가운데 고르게 놓이고 발판 앞 250px은 비어 있습니다.
+      어려움은 간격이 0.82배(약 18%) 좁아집니다.
+    </p>
+    <p>
+      속도는 내부 좌표(가로 400px) 기준 1단계 136px/s, 2단계 152px/s에서 시작해 3단계부터 단계마다
+      6.4px/s씩 올라 9단계 211.2px/s에서 멈춥니다. 여기에 난이도 배율(0.82·1.0·1.35)이 곱해집니다.
+      게이지 소모는 10단계에서 상한에 닿습니다.
+    </p>
+
+    <h2><span class="n">Items</span>아이템 점수와 효과표</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>아이템·보너스 점수와 효과 — 실제 게임 코드 기준</caption>
+        <thead><tr><th>아이템</th><th>점수</th><th>게이지·효과</th></tr></thead>
+        <tbody>
+          <tr><td>🍗 치킨</td><td>+35</td><td>날개 게이지 +28</td></tr>
+          <tr><td>🥤 콜라</td><td>+20</td><td>날개 게이지 +22</td></tr>
+          <tr><td>🍟 감자튀김</td><td>+25</td><td>날개 게이지 +24</td></tr>
+          <tr><td>⚡ 날개 에너지</td><td>—</td><td>날개 게이지 +42 (최대 100%)</td></tr>
+          <tr><td>🛡️ 보호막</td><td>—</td><td>8초 동안 유지, 먹구름 피해 한 번을 대신 막음(굴뚝·안테나 충돌은 막지 못함)</td></tr>
+          <tr><td>🧲 자석</td><td>—</td><td>6초 동안 음식이 따라옴(획득 판정 가로 22→118px, 세로 24→120px)</td></tr>
+          <tr><td>🌟 황금 보너스</td><td>+100</td><td>점수만 더해 줍니다</td></tr>
+          <tr><td>배달 완료</td><td>+100</td><td>착지 지점에 닿으면 날개가 사라지며 지급</td></tr>
+          <tr><td>완벽 착지</td><td>+50</td><td>착지 지점 중앙에서 좌우 20px 안쪽으로 착지</td></tr>
+          <tr><td>연속 배달</td><td>+10 × 연속 횟수</td><td>최대 +100 (10번째 배달부터)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      음식은 1단계 7개에서 최대 18개까지 코스 길이에 비례해 늘고, 보너스는 단계마다 1~3개가
+      보호막 → 날개 에너지 → 황금 보너스 → 자석 순서로 나옵니다. 게임은 점수보다 게이지가 먼저입니다.
+    </p>
+
+    <h2><span class="n">Gauge</span>게이지 소모·회복 공식</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>보통 난이도 기준 — 단계별 게이지 소모와 100%로 버티는 시간</caption>
+        <thead><tr><th>단계</th><th>초당 소모</th><th>100%로 버티는 시간</th></tr></thead>
+        <tbody>
+          <tr><td>1단계</td><td>4.0%/s</td><td>25.0초</td></tr>
+          <tr><td>2단계</td><td>5.2%/s</td><td>19.2초</td></tr>
+          <tr><td>3단계</td><td>6.4%/s</td><td>15.6초</td></tr>
+          <tr><td>4~9단계</td><td>단계마다 +0.65%/s</td><td>14.2초 → 9.7초</td></tr>
+          <tr><td>10단계 이상</td><td>10.95%/s (상한)</td><td>9.1초</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      난이도 배율은 쉬움 0.78, 보통 1.00, 어려움 1.42입니다. 3단계에서 100%로 버티는 시간은
+      쉬움 약 20.0초, 보통 15.6초, 어려움 약 11.0초입니다. 코스 통과 시간도 1단계 약 8.8초에서
+      11단계 약 13.5초로 길어집니다. 음식을 먹지 않으면 보통 기준 1단계 약 35%, 3단계 약 70%,
+      6단계 약 98%, 7단계부터 100%를 넘으므로 치킨(+28)이나 감자튀김(+24)을 꼭 챙겨야 합니다.
+    </p>
+    <p>
+      회복은 치킨 +28, 감자튀김 +24, 콜라 +22, 날개 에너지 +42이며 게이지는 100%를 넘지 않습니다.
+      게이지가 낮을 때는 치킨과 날개 에너지를 우선하고, 넉넉할 때는 점수가 높은 치킨(+35)을 노리세요.
+    </p>
+
+    <h2><span class="n">Landing</span>완벽 착지(+50)와 연속 배달 보너스 전략</h2>
+    <h3>완벽 착지는 ‘접는 순간’이 정합니다</h3>
+    <p>
+      완벽 착지 조건은 단순합니다. 착지 발판 중앙에서 좌우 20px 안쪽으로 내려앉으면 +50점입니다.
+      어려운 것은 언제 날개를 접느냐입니다. 옥상 왼쪽 끝에 닿는 순간 그 높이에 있으면 배달이 완료되고
+      날개가 꺼집니다. 이때부터 앞으로 가는 속도는 기본 속도의 45%로 줄지만 오른쪽으로 계속 흐르므로,
+      발판 중앙이 아니라 왼쪽 절반에서 날개를 접어야 중앙 근처에 내려앉습니다.
+    </p>
+    <p>
+      발판 반폭(중앙에서 발판 끝까지)은 1단계 ±68px, 2단계 ±60px, 3단계 ±52px, 4단계 ±50px, 5단계 ±48px,
+      6단계 ±46px, 7단계부터 ±44px로 좁아집니다. 완벽 착지 구간(±20px)이 발판에서 차지하는 비중은
+      1단계 약 29%에서 7단계 이후 약 45%로 커집니다. 단계가 오를수록 중앙에 더 정확히 맞춰야 합니다.
+    </p>
+    <h3>연속 배달 보너스는 커질수록 이자가 붙습니다</h3>
+    <p>
+      연속 배달 보너스는 배달에 성공할 때마다 10점씩 커집니다. 1번째 +10, 10번째부터는 최대 +100이
+      매 배달마다 붙습니다. 연속 횟수는 추락하면 0이 되지만 배달 사이에 초기화되지는 않습니다.
+      완벽 착지(+50)와 최대 연속(+100)을 함께 받으면 배달 하나가 250점, 여기에 치킨(+35)과
+      황금 보너스(+100)가 붙으면 385점입니다.
+    </p>
+    <p>
+      실전 전략: ① 점선과 같거나 약간 위에서 다음 발판 왼쪽 끝에 닿게 날개를 접습니다.
+      ② 완벽 착지 욕심으로 높이를 놓치면 연속 기록을 통째로 잃으니, 확실한 중앙 근처 착지로 연속을 이어 가세요.
+      ③ 보호막은 먹구름 피해를 한 번 막아 주고 8초 뒤 사라집니다. ④ 자석은 6초 동안 음식을 따라오게 하니
+      게이지가 낮을 때 쓰세요.
+    </p>
+
+    <h2><span class="n">Region &amp; Theme</span>동네와 배경 9종</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>배경 테마 9종과 배경음악 — 한국 5종 · 세계 4종</caption>
+        <thead><tr><th>구분</th><th>배경 테마</th><th>배경음악 (BPM)</th></tr></thead>
+        <tbody>
+          <tr><td>한국</td><td>🏢 아파트 단지</td><td>K팝 배달 댄스 (130)</td></tr>
+          <tr><td>한국</td><td>🏯 한옥·전통</td><td>한옥 K팝 (128)</td></tr>
+          <tr><td>한국</td><td>🌆 도심 빌딩</td><td>K팝 배달 댄스 (130)</td></tr>
+          <tr><td>한국</td><td>🏡 시골·산골</td><td>K팝 배달 댄스 (130)</td></tr>
+          <tr><td>한국</td><td>🌊 바닷가 마을</td><td>바다 K팝 (130)</td></tr>
+          <tr><td>세계</td><td>🗼 유럽/파리</td><td>파리 샹송 왈츠 (132)</td></tr>
+          <tr><td>세계</td><td>🗽 뉴욕/메트로</td><td>뉴욕 재즈 스윙 (152)</td></tr>
+          <tr><td>세계</td><td>⛩️ 일본/도쿄</td><td>도쿄 시티팝 (124)</td></tr>
+          <tr><td>세계</td><td>🛕 동남아/방콕</td><td>방콕 라낫 (112)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      기본 동네는 남원 조산동입니다. 동네 배지에서 남원 12개 동·면(조산동·월락동·도통동·쌍교동·
+      금동·향교동·죽항동·노암동·왕정동·동충동·천거동·인월면)을 포함한 국내·해외 231곳 중에서 고르거나 직접
+      입력할 수 있고, 동네에 어울리는 배경과 배경음악이 함께 바뀝니다. 위치 권한은 ‘현재 위치로 자동 맞추기’를
+      눌렀을 때만 요청하며, 허용하지 않아도 게임은 그대로 동작합니다.
+    </p>
+
+    <h2><span class="n">Mistakes</span>자주 하는 실수 6가지</h2>
+    <ol>
+      <li><strong>점선보다 낮게 발판에 다가가기.</strong> 배달이 시작되지 않고 옥상에 박습니다.</li>
+      <li><strong>22% 경고 무시하기.</strong> 경고가 울릴 때 앞 음식을 잡지 못하면 다음 구간에서 게이지가 바닥납니다.</li>
+      <li><strong>굴뚝·안테나를 먹구름처럼 넘기기.</strong> 굴뚝과 안테나는 스치면 즉시 추락이고, 게이지만 깎는 것은 먹구름(−18)뿐입니다.</li>
+      <li><strong>먹구름을 맞은 직후 같은 자리에 있기.</strong> 같은 구름은 1.1초 동안 다시 피해를 주지 않지만 게이지 −18은 이미 빠졌습니다.</li>
+      <li><strong>연타만 하며 사인 곡선 음식 줄 놓치기.</strong> 음식은 위아래로 완만한 사인 곡선을 그리며 배치됩니다. 길게 한 번, 짧게 한 번의 리듬이 좋습니다.</li>
+      <li><strong>어려움이 1단계부터 안전하다고 생각하기.</strong> 어려움은 1단계부터 먹구름 2개가 나오고 간격도 18% 좁습니다.</li>
+    </ol>
+
+    <h2><span class="n">FAQ</span>자주 묻는 질문</h2>
+    <div class="card">
+      <div class="qa">
+        <p class="q">완벽 착지의 정확한 기준은 무엇인가요?</p>
+        <p class="a">발판 중앙에서 좌우 20px 안쪽(20px 미만)으로 내려앉으면 +50점입니다.</p>
+      </div>
+      <div class="qa">
+        <p class="q">연속 배달 보너스는 얼마까지 받을 수 있나요?</p>
+        <p class="a">배달마다 +10점씩 커져 1번째 +10, 10번째부터 최대 +100이 붙습니다. 추락하면 0으로 돌아갑니다.</p>
+      </div>
+      <div class="qa">
+        <p class="q">날개 게이지가 0이 되면 어떻게 되나요?</p>
+        <p class="a">날개가 꺼지고 그대로 추락합니다. 다음 배달을 시작하면 100%로 다시 채워집니다.</p>
+      </div>
+      <div class="qa">
+        <p class="q">난이도 3단계는 어떻게 다른가요?</p>
+        <p class="a">쉬움은 속도 0.82배·소모 0.78배, 보통은 1배, 어려움은 속도 1.35배·소모 1.42배에 1단계부터 먹구름이 나오고 간격이 18% 좁습니다.</p>
+      </div>
+      <div class="qa">
+        <p class="q">기록과 업적은 어디에 저장되나요?</p>
+        <p class="a">최고 점수와 업적은 브라우저 저장 공간(localStorage)에만 남으며 서버로 보내지 않습니다. 업적은 첫 배달·5연속·10연속·25연속·아이템 10개·완벽 착지 여섯 가지입니다.</p>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn" href="./">지금 배달 나가기 🍗</a>
+      <a class="btn ghost" href="about.html">게임 소개 보기</a>
+    </div>
+    <p class="updated">발행 <time datetime="2026-12-28">2026-12-28</time> · 파랑새야 (Parangsaeya)</p>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <nav class="foot-nav" aria-label="페이지 이동">
+      <a href="./">배달 날개 게임</a><span class="sep">·</span>
+      <a href="./about.html">배달 날개 소개</a><span class="sep">·</span>
+      <a href="./guide.html" aria-current="page">배달 날개 공략</a><span class="sep">·</span>
+      <a href="/">홈</a><span class="sep">·</span>
+      <a href="/about.html">사이트 소개</a><span class="sep">·</span>
+      <a href="/privacy.html">개인정보처리방침</a><span class="sep">·</span>
+      <a href="/rainy-night-puppy/">1화 우산 산책</a><span class="sep">·</span>
+      <a href="/rainy-night-puppy/jump.html">2화 톡톡 점프</a><span class="sep">·</span>
+      <a href="/hangul-detective/">한글 탐정</a>
+    </nav>
+    <p class="copy">© 2026 파랑새야 (Parangsaeya) · All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
