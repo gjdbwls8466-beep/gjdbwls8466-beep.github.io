@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://gjdbwls8466-beep.github.io/hangul-detective/">
 <meta name="google-adsense-account" content="ca-pub-5643960848160168">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="한글 탐정">
+<meta property="og:site_name" content="파랑새야">
 <meta property="og:title" content="한글 탐정 — 10초 한글 단어 퀴즈">
 <meta property="og:description" content="한글 다 안다고? 10초 안에 진실인지 거짓인지 판정하라. 30개 한글 단어 O/X 퀴즈, 설치·로그인 없이 무료.">
 <meta property="og:url" content="https://gjdbwls8466-beep.github.io/hangul-detective/">
@@ -19,25 +19,27 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<!-- 애드센스는 첫 화면이 뜬 뒤에 불러옵니다. 인앱 브라우저에서 원격 스크립트를 기다리며 화면이 멈추는 것을 막습니다. -->
-<script>
-(function(){
-  var started = false;
-  function loadAds(){
-    if(started) return; started = true;
-    try{
-      var s = document.createElement('script');
-      s.async = true;
-      s.crossOrigin = 'anonymous';
-      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5643960848160168';
-      s.onerror = function(){};
-      document.head.appendChild(s);
-    }catch(e){}
-  }
-  if(document.readyState === 'complete') setTimeout(loadAds, 800);
-  else window.addEventListener('load', function(){ setTimeout(loadAds, 800); });
-  setTimeout(loadAds, 6000);
-})();
+<!-- 게임 화면에는 광고를 넣지 않습니다. 광고는 스토리·공략·소개 같은 콘텐츠 페이지에만 붙습니다. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "@id": "https://gjdbwls8466-beep.github.io/hangul-detective/#game",
+  "name": "한글 탐정",
+  "alternateName": "Hangul Detective",
+  "url": "https://gjdbwls8466-beep.github.io/hangul-detective/",
+  "description": "10초 안에 한글 단어의 뜻이 진실인지 거짓인지 O/X로 판정하는 30문제 무료 웹 단어 퀴즈 게임.",
+  "image": "https://gjdbwls8466-beep.github.io/hangul-detective/poster.jpg",
+  "gamePlatform": ["Web browser"],
+  "applicationCategory": "Game",
+  "inLanguage": ["ko-KR", "en-US"],
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "author": { "@type": "Organization", "name": "파랑새야", "alternateName": "Parangsaeya", "url": "https://gjdbwls8466-beep.github.io/" },
+  "publisher": { "@type": "Organization", "name": "파랑새야", "alternateName": "Parangsaeya", "url": "https://gjdbwls8466-beep.github.io/" },
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-28"
+}
 </script>
 <style>
   :root{
@@ -142,7 +144,12 @@
   .feats span{display:block;font-size:10.5px;color:#c6d5ee;margin-top:2px}
   .feats i{display:block;font-style:normal;font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:#64789b;margin-top:3px}
   .legend{font-family:var(--mono);font-size:10px;letter-spacing:.13em;color:#6d80a1;margin:12px 0 0;text-transform:uppercase}
-  .foot{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));font-size:10px;color:#4e5d78;margin:0;letter-spacing:.02em}
+  .site-foot{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:5px;padding:0 14px}
+  .site-links{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 8px;font-size:11px;line-height:1.5;color:#8fa0bd}
+  .site-links a{color:#a9bad6;text-decoration:underline;text-decoration-color:rgba(169,186,214,.35);text-underline-offset:2px}
+  .site-links a:hover,.site-links a:focus-visible{color:#ffd77a}
+  .site-links .sep{opacity:.5}
+  .foot{margin:0;font-size:10px;color:#4e5d78;letter-spacing:.02em;text-align:center}
 
   /* ============ PLAY ============ */
   #screen-play{padding:calc(56px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom));gap:0;justify-content:center}
@@ -352,7 +359,9 @@
     display:block;text-align:center;text-decoration:none;border-radius:13px;padding:12px;
     font-size:13.5px;color:#dbe6f8;border:1px solid var(--line);background:rgba(255,255,255,.04)
   }
-  .result-foot{margin:10px 0 0;text-align:center;font-size:10px;color:#4e5d78;flex:0 0 auto}
+  button.btn-share{width:100%;cursor:pointer;font-family:inherit}
+  .result-actions + .site-links{margin-top:12px}
+  .result-foot{margin:8px 0 0;text-align:center;font-size:10px;color:#4e5d78;flex:0 0 auto}
 
   /* compact phones */
   @media (max-height:760px){
@@ -406,7 +415,12 @@
       <div><b>x2+</b><span>연속 보너스</span><i>STREAK</i></div>
     </div>
     <p class="legend">O 진실 · X 거짓 · 키보드도 가능</p>
-    <p class="foot">© 2026 파랑새야. All rights reserved.</p>
+    <div class="site-foot">
+      <nav class="site-links" aria-label="사이트 안내">
+        <a href="/">파랑새야 홈</a><span class="sep">·</span><a href="about.html">게임 소개</a><span class="sep">·</span><a href="/about.html">사이트 소개</a><span class="sep">·</span><a href="/privacy.html">개인정보처리방침</a>
+      </nav>
+      <p class="foot">© 2026 파랑새야 (Parangsaeya) · All rights reserved.</p>
+    </div>
   </section>
 
   <!-- ================= PLAY ================= -->
@@ -497,9 +511,12 @@
 
     <div class="result-actions">
       <button class="btn-again" id="btn-again">다시 수사하기</button>
-      <a class="btn-share" href="prompt:한글 탐정 수사 결과를 정리해서 알려줘">결과를 아삭에게 보내기</a>
+      <button type="button" class="btn-share" id="btn-share">수사 결과 복사하기</button>
     </div>
-    <p class="result-foot">© 2026 파랑새야. All rights reserved.</p>
+    <nav class="site-links" aria-label="사이트 안내">
+      <a href="/">파랑새야 홈</a><span class="sep">·</span><a href="about.html">게임 소개</a><span class="sep">·</span><a href="/about.html">사이트 소개</a><span class="sep">·</span><a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+    <p class="result-foot">© 2026 파랑새야 (Parangsaeya) · All rights reserved.</p>
   </section>
 
   <div class="confirm" id="confirm">
@@ -1017,6 +1034,35 @@
   };
 
   if(startAt > 0){ /* ?start=N 은 테스트용 시작 위치 */ }
+})();
+</script>
+<script>
+(function(){
+  var btn = document.getElementById("btn-share");
+  if(!btn) return;
+  btn.addEventListener("click", function(){
+    var score = (document.getElementById("final-score")||{}).textContent || "0";
+    var corr = (document.getElementById("st-correct")||{}).textContent || "0/30";
+    var acc = (document.getElementById("st-acc")||{}).textContent || "0%";
+    var rank = (document.getElementById("rank-name")||{}).textContent || "";
+    var text = "한글 탐정 수사 결과 — " + score + "점 · 정답 " + corr + " · 정확도 " + acc + " · 등급 " + rank + " (파랑새야 한글 탐정)";
+    function done(ok){
+      btn.textContent = ok ? "결과를 복사했어요!" : "결과를 복사하지 못했어요";
+      setTimeout(function(){ btn.textContent = "수사 결과 복사하기"; }, 1800);
+    }
+    function fallback(){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta); done(ok);
+      }catch(e){ done(false); }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+    } else { fallback(); }
+  });
 })();
 </script>
 </body>

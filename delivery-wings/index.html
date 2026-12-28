@@ -11,33 +11,35 @@
 <meta name="theme-color" content="#2b1d3d">
 <meta name="google-adsense-account" content="ca-pub-5643960848160168">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="배달 날개 2.0">
+<meta property="og:site_name" content="파랑새야">
 <meta property="og:title" content="배달 날개 2.0 | 날개를 얻었는데, 배달만 하면 안 되는 무료 웹 미니게임">
 <meta property="og:description" content="탭 한 번으로 날갯짓. 치킨·콜라로 날개 게이지를 채우고 옥상 점선에 맞춰 착지하는 코믹 아케이드. 설치·로그인 없이 바로 플레이.">
 <meta property="og:url" content="https://gjdbwls8466-beep.github.io/delivery-wings/">
 <meta property="og:image" content="https://gjdbwls8466-beep.github.io/delivery-wings/poster.webp">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
-<meta name="twitter:card" content="summary">
-<!-- 애드센스는 첫 화면이 뜬 뒤에 불러옵니다. 카톡·페북 인앱 브라우저에서 원격 스크립트를 기다리며 화면이 멈추는 것을 막습니다. -->
-<script>
-(function(){
-  var started = false;
-  function loadAds(){
-    if(started) return; started = true;
-    try{
-      var s = document.createElement('script');
-      s.async = true;
-      s.crossOrigin = 'anonymous';
-      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5643960848160168';
-      s.onerror = function(){};
-      document.head.appendChild(s);
-    }catch(e){}
-  }
-  if(document.readyState === 'complete') setTimeout(loadAds, 800);
-  else window.addEventListener('load', function(){ setTimeout(loadAds, 800); });
-  setTimeout(loadAds, 6000);
-})();
+<meta name="twitter:card" content="summary_large_image">
+<!-- 게임 화면에는 광고를 넣지 않습니다. 광고는 스토리·공략·소개 같은 콘텐츠 페이지에만 붙습니다. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "@id": "https://gjdbwls8466-beep.github.io/delivery-wings/#game",
+  "name": "배달 날개 2.0",
+  "alternateName": "Delivery Wings 2.0",
+  "url": "https://gjdbwls8466-beep.github.io/delivery-wings/",
+  "description": "치킨을 배달하는 아기 천사새의 코믹 아케이드 웹 미니게임. 탭으로 날갯짓해 옥상 점선에 맞춰 착지하고, 치킨·콜라·감자튀김으로 날개 게이지를 채웁니다.",
+  "image": "https://gjdbwls8466-beep.github.io/delivery-wings/poster.webp",
+  "gamePlatform": ["Web browser"],
+  "applicationCategory": "Game",
+  "inLanguage": ["ko-KR", "en-US"],
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "author": { "@type": "Organization", "name": "파랑새야", "alternateName": "Parangsaeya", "url": "https://gjdbwls8466-beep.github.io/" },
+  "publisher": { "@type": "Organization", "name": "파랑새야", "alternateName": "Parangsaeya", "url": "https://gjdbwls8466-beep.github.io/" },
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-28"
+}
 </script>
 <style>
   :root{
@@ -558,13 +560,15 @@
         </button>
       </div>
       <p class="dw-credit">
-        <a href="/" title="3D 클레이 아기 강아지 시리즈 홈">← 홈</a>
+        <a href="/" title="파랑새야 홈">← 파랑새야 홈</a>
         <span class="sep">·</span>
         <a href="/delivery-wings/about.html">게임 소개</a>
         <span class="sep">·</span>
-        <a href="/rainy-night-puppy/privacy.html">개인정보처리방침</a>
+        <a href="/about.html">사이트 소개</a>
         <span class="sep">·</span>
-        <span>© 2026 배달 날개 · All rights reserved.</span>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <span class="sep">·</span>
+        <span>© 2026 파랑새야 (Parangsaeya) · All rights reserved.</span>
       </p>
       <p class="dw-iapp" hidden><span>화면이 느리면 오른쪽 위 <b>⋯</b> → <b>다른 브라우저로 열기</b></span></p>
     </div>
