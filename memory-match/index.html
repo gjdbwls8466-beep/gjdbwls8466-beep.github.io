@@ -2,8 +2,17 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.googletagmanager.com; style-src 'unsafe-inline'; img-src data: blob: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SWZTQS2QCS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-SWZTQS2QCS');
+</script>
 <meta name="theme-color" content="#0b0a22">
 <meta name="description" content="오작교 짝맞추기 — 청사초롱 카드를 뒤집어 춘향·몽룡·갓·노리개·돌거북·붉은 그네·연꽃·부채·복주머니를 짝지어 맞히는 기억력 카드 게임. Ojakgyo Memory Match: flip cheongsachorong cards and pair up Gwanghallu's treasures.">
 <title>오작교 짝맞추기 · 오작교 아케이드</title>
